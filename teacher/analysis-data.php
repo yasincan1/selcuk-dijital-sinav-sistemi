@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/structured-common.php';require_once __DIR__.'/statistics.php';require_once __DIR__.'/history-service.php';
+$db=database();$db->begin_transaction(MYSQLI_TRANS_START_READ_ONLY|MYSQLI_TRANS_START_WITH_CONSISTENT_SNAPSHOT);$analysisId=(int)($_GET['analysis']??0);$examId=(int)($_GET['exam']??0);$mode=$analysisId?'test':'structured';
+if($analysisId){$a=testQuery($db,'SELECT a.exam_id FROM test_analyses a JOIN exams e ON e.id=a.exam_id WHERE a.id=? AND EXISTS(SELECT 1 FROM account_course_access ac WHERE ac.offering_id=e.offering_id AND ac.account_id=?)',[$analysisId,$_SESSION['account_id']])->get_result()->fetch_assoc();if(!$a){http_response_code(404);exit('Analize erişim yetkin yok.');}$examId=(int)$a['exam_id'];}else structuredExam($db,$examId);
+$assessment=historicalAssessment($db,$examId,$analysisId)??liveAssessment($db,$examId,$analysisId);
+extract($assessment,EXTR_SKIP);$historyContext=$assessment['history'];$back=$analysisId?'analysis.php?id='.$analysisId:'grading.php?exam='.$examId;$totalOnlyRecords=$assessment['totalOnlyRecords']??[];$stats=$assessment['stats']??detailedStats($records,$questions,array_column($totalOnlyRecords,'score'));function nf($v,int $digits=2):string{return $v===null?'Yetersiz veri':number_format((float)$v,$digits,',','');}$db->commit();

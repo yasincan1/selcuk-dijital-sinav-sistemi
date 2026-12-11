@@ -1,0 +1,187 @@
+[
+  {
+    "id": "group1",
+    "title": "Dekanlık",
+    "tasks": [
+      "Akademik yıl ve güz/bahar dönemi açma işlemini oluştur.",
+      "Dönem kapatma ve arşivleme işlemlerini oluştur.",
+      "Bölüm tanımlama ekranını oluştur.",
+      "Bölüm başkanı atama işlemini oluştur.",
+      "Optik form şablonlarını tanımlama ekranını oluştur.",
+      "Harf notu aralıklarını belirleme ekranını oluştur.",
+      "Varsayılan sınav ağırlıklarını belirleme ekranını oluştur.",
+      "Fakülte ve bölüm raporlarına erişim sağla.",
+      "İşlem ve hata kayıtlarını görüntüleme ekranlarını oluştur."
+    ]
+  },
+  {
+    "id": "group2",
+    "title": "Bölüm başkanlığı",
+    "tasks": [
+      "Bologna’dan dersleri ve ders öğrenme çıktılarını aktar.",
+      "Aktarılan ders kodu, adı, yarıyılı, kredi ve AKTS bilgilerini kontrol edilebilir hale getir.",
+      "Bologna güncellemesinde eski ve yeni bilgileri karşılaştır; değişiklikleri onayla uygula.",
+      "Derslere bir veya birden fazla öğretim elemanı atama işlemini oluştur.",
+      "Kurumsal servis yoksa yerel kullanıcı tanımlama, öğrenci listesi yönetimi ve şifre sıfırlama işlemlerini oluştur.",
+      "Bölüm raporlarını görüntüle ve değerlendirmelerin tamamlanma durumunu takip et."
+    ]
+  },
+  {
+    "id": "group3",
+    "title": "Öğretim elemanı",
+    "tasks": [
+      "Öğretim elemanının kendi dersinde sınav oluşturmasını sağla.",
+      "Soru dosyası, optik dosya ve öğrenci listesi yükleme işlemlerini oluştur.",
+      "Cevap anahtarını elle girme ve AI ayrıştırmasını onaylama işlemlerini oluştur.",
+      "Açık uçlu sınavlarda her öğrenciye soru soru puan girme işlemini oluştur.",
+      "Sonradan değiştirilen not için gerekçe yazılmasını zorunlu tut.",
+      "Soru–öğrenme çıktısı eşleştirmelerini öğretmen onayına sun.",
+      "Öğretmenin analizleri incelemesini ve raporları indirmesini sağla.",
+      "Derse yardımcı öğretim elemanı atama ve yetkisini kaldırma işlemlerini oluştur."
+    ]
+  },
+  {
+    "id": "group4",
+    "title": "Yardımcı öğretim elemanı",
+    "tasks": [
+      "Yardımcı yetkisini öğretim elemanı rolünün alt yetkisi olarak tanımla.",
+      "Yardımcıya yalnız atandığı ders ve dönemde sınav, puanlama, eşleştirme ve rapor işlemlerini aç.",
+      "Yardımcının başka yardımcı atamasını engelle.",
+      "Yardımcının bölüm ve fakülte ayarlarını değiştirmesini engelle."
+    ]
+  },
+  {
+    "id": "group5",
+    "title": "Ortak yetki, sürüm ve dönem kuralları",
+    "tasks": [
+      "Her kullanıcının erişimini yetkili olduğu ders ve bölümlerle sınırla.",
+      "Merkezi kural değişikliklerini yürürlük tarihi ve dönemle sürümle.",
+      "Kesinleşmiş geçmiş sonuçların yeni kurallarla kendiliğinden değişmesini engelle.",
+      "Geçmiş dönem kayıtlarını arşivle ve karşılaştırılabilir şekilde sakla.",
+      "Kurumsal kimlik/personel servisi bulunmadığında yerel yönetimle çalışmayı sağla."
+    ]
+  },
+  {
+    "id": "group6",
+    "title": "Sınav hazırlama ve dosyalar",
+    "tasks": [
+      "Çoktan seçmeli, açık uçlu ve karma sınav türlerini destekle.",
+      "Ara sınav, final, bütünleme, proje, ödev, uygulama ve kısa sınav bileşenlerini destekle.",
+      "PDF/Word soru dosyası, TXT optik dosya ve XLSX öğrenci listesi yüklemeyi destekle.",
+      "Cevap anahtarını öğretim elemanı onaylamadan kesinleştirme.",
+      "Optik kayıtları öğrenci numarası ve kitapçık türüne göre eşleştir.",
+      "Boş ve çift işaretli cevapları işle.",
+      "Şüpheli öğrenci eşleşmelerini kullanıcı onayı olmadan birleştirme.",
+      "Yeni optik form şablonlarını kod değiştirmeden tanımlanabilir hale getir.",
+      "Ham sınav notunu soru puanlarından hesapla.",
+      "İptal soru, birden fazla doğru şık ve farklı kitapçıkları destekle.",
+      "Proje ve bonus puanı işlemlerini destekle.",
+      "Her not değişikliğinde eski/yeni değer, kullanıcı, tarih ve gerekçe sakla.",
+      "Dersin ve üniversitenin değerlendirme esaslarına göre sınav ağırlıklarını ayarlanabilir yap.",
+      "Bütünlemenin final yerine geçmesini hesaplamaya dahil et.",
+      "Kayıtlı sınıf listesini aynı dersin sonraki sınavlarında yeniden kullan.",
+      "Klasik ve karma sınav notlarını dosyadan toplu aktar.",
+      "Onaylanan notları yayımla ve yayımlanmış sınavdan doğrudan analize git."
+    ]
+  },
+  {
+    "id": "group7",
+    "title": "Yapay zekâ ve öğrenme çıktıları",
+    "tasks": [
+      "Soru dosyasından soru numarası, metin, seçenek, cevap ve puanları AI ile ayrıştır.",
+      "Ayrıştırmada görsel, denklem, kod ve tabloları mümkün olduğunca koru.",
+      "Okunamayan içeriği uydurma; kullanıcıya bildir ve düzeltme imkânı ver.",
+      "Her soruyu Bologna ders öğrenme çıktılarıyla ilişkilendiren AI önerisi üret.",
+      "Eşleştirme önerisinde birincil/ikincil ilişki ve kısa gerekçe göster.",
+      "Öğretmene öneriyi kabul etme, düzenleme ve silme işlemlerini sun.",
+      "Birden fazla çıktıyı ölçen sorunun puan paylaşımını açıkça tanımla; çift sayımı engelle.",
+      "Başarı verilerinden soru, oran ve çıktıyla gerekçeli iyileştirme önerileri üret.",
+      "Öğretmenin iyileştirme önerisini kabul/düzenlemesini veya kendi değerlendirmesini yazmasını sağla.",
+      "AI sonucunu öneri olarak tut; notları otomatik değiştirme, nihai kararı öğretmene bırak.",
+      "Kullanılan AI modeli ve sürümünü kaydet.",
+      "AI’ya gönderilen verileri kimliksizleştir; onaysız kişisel veri aktarımını engelle.",
+      "Gemini olmadan soru–öğrenme çıktısı eşleştirmesi yap."
+    ]
+  },
+  {
+    "id": "group8",
+    "title": "Analizler",
+    "tasks": [
+      "Sınıf ortalaması, medyan, standart sapma, en düşük ve en yüksek puanı hesapla.",
+      "Katılım, başarı dağılımı, geçme oranı ve harf notu dağılımını göster.",
+      "Soru bazında doğru/yanlış/boş oranlarını ve şık tercihlerini göster.",
+      "Açık uçlu soru puan dağılımlarını göster.",
+      "Yeterli veri varsa madde güçlüğü ve ayırt edicilik hesapla.",
+      "Çıktı başına ölçen soru sayısı, toplam puan, başarı oranı ve ilişkili öğrenci sayısını göster.",
+      "Çıktı başarısının hangi sorulardan nasıl hesaplandığını görünür yap.",
+      "Öğrenme çıktısı başarı eşiklerini ayarlanabilir yap.",
+      "Ölçülmeyen veya veri yetersiz çıktıları uygun durum etiketiyle göster.",
+      "Öğrenci bazında cevap, doğru yanıt, puan ve çıktı başarısını göster.",
+      "Yüksek/orta/düşük başarıyı temsil eden örnek sınav kâğıtları sun.",
+      "Toplu raporlarda öğrenci kimliklerini gizle.",
+      "Tek final ve proje ağırlıklı dersler dahil ders planına göre dönem sonu sonuçlarını birleştir.",
+      "Dönem sonu sonuçlarını geçmiş dönemlerle karşılaştır; değişen çıktı tanımlarını belirt.",
+      "İstatistikleri, grafikleri ve iyileştirme raporlarını üret.",
+      "Yalnız toplam puanla girilen klasik notları genel analize kat."
+    ]
+  },
+  {
+    "id": "group9",
+    "title": "Raporlama, MÜDEK ve soru bankası",
+    "tasks": [
+      "Sınav, öğrenci performansı, ders öğrenme çıktısı, dönem değerlendirme, iyileştirme, bölüm ve fakülte raporlarını oluştur.",
+      "Raporları PDF, Excel ve Word olarak indirilebilir yap.",
+      "Rapor başlığına yıl, dönem, bölüm, ders, öğretim elemanı, sınav türü ve rapor tarihini ekle.",
+      "İndirilen raporlarla ekrandaki değerlerin aynı olmasını sağla.",
+      "İyileştirme için kararlaştırılan önlemleri ve sonraki dönemlerdeki etkilerini kaydet.",
+      "Mimariyi ileride program çıktısı eşleştirmesine uygun tasarla.",
+      "Tekrar kullanılan soruların geçmiş başarısını soru bankasında izle.",
+      "Soru bankasında erişim ve gizlilik kurallarını uygula."
+    ]
+  },
+  {
+    "id": "group10",
+    "title": "Güvenlik ve veri bütünlüğü",
+    "tasks": [
+      "Ders ve bölüm bazında erişim kontrolü uygula; kurumsal kimlik doğrulamayı varsa tercih et.",
+      "Şifreleri açık metin saklama; tahmin edilebilir varsayılan şifre kullanma.",
+      "Kritik işlemleri, not değişikliklerini ve yardımcı atamalarını denetim kaydına yaz.",
+      "Bologna çıktıları, cevap anahtarları, optik şablonlar ve not kurallarını sürümle.",
+      "Arşivdeki dönemlerin yeni ayarlardan etkilenmesini engelle.",
+      "KVKK ve kurum bilgi güvenliği kurallarını uygula.",
+      "Yedekleme, veri kurtarma ve işlem geri alma mekanizmalarını oluştur.",
+      "İlk kurulum Teknoloji Fakültesinde olsa da çok fakülteli kullanıma uygun tasarla."
+    ]
+  },
+  {
+    "id": "group11",
+    "title": "Geliştirme sırası",
+    "tasks": [
+      "Önce roller, yardımcı yetkisi ve dönem/bölüm yönetimini tamamla. [Kritik]",
+      "Ardından Bologna aktarımı ve ders/öğretim elemanı eşleştirmesini tamamla. [Kritik]",
+      "Optik/öğrenci verileri, sınav ve puanlama akışını tamamla. [Kritik]",
+      "Soru yükleme, AI cevap ayrıştırma ve çıktı eşleştirmesini tamamla. [Kritik]",
+      "Öğrenci, soru, çıktı ve dönem analizlerini tamamla. [Kritik]",
+      "AI destekli değerlendirme ve iyileştirme raporlarını tamamla. [Kritik]",
+      "Karşılaştırma, arşiv, entegrasyon ve ek raporları tamamla. [Yüksek]",
+      "Öncelikleri geliştirme sırası olarak uygula; teslim kapsamından madde çıkarma."
+    ]
+  },
+  {
+    "id": "group12",
+    "title": "Kabul testleri",
+    "tasks": [
+      "Testlerde mümkün olduğunca gerçek öğrenci verisi yerine sentetik veri kullan.",
+      "Öğretmenin başkasının dersine, başkanın başka bölüme erişemediğini göster.",
+      "Yardımcı atama ve yetki kaldırma işlemlerini göster.",
+      "Bologna güncellemelerinin eski kayıtları bozmadığını göster.",
+      "Kitapçıkların doğru puanlandığını; boş, çift işaretli ve hatalı numaralı kayıtların yönetildiğini göster.",
+      "AI’nın yanlış ayrıştırdığı cevap anahtarının düzeltilebildiğini göster.",
+      "Bir sorunun birden fazla öğrenme çıktısıyla ilişkilendirilebildiğini göster.",
+      "Not düzeltmelerinin istatistiklere yansıdığını ve arşiv dönemlerin yeni ayarlardan etkilenmediğini göster.",
+      "AI önerilerinin gerçek sayısal analizlerle tutarlı olduğunu göster.",
+      "İndirilen rapor değerlerinin ekrandakilerle aynı olduğunu göster.",
+      "İşlem ve hata kayıtlarını hata senaryolarıyla doğrula; yetkisiz erişim, filtreleme, kayıt içeriği ve hassas verilerin gizliliğini kontrol et."
+    ]
+  }
+]

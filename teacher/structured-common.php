@@ -1,0 +1,16 @@
+<?php
+ declare(strict_types=1);
+ require_once dirname(__DIR__).'/config/session.php';
+ require_once dirname(__DIR__).'/config/database.php';
+ require_once __DIR__.'/test-functions.php';
+ require_once __DIR__.'/structured-steps.php';
+ if(($_SESSION['role']??'')!=='teacher'||empty($_SESSION['account_id'])){header('Location: ../');exit;}
+ function h($v):string{return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+ function cents($v):int{if(!is_string($v)||!preg_match('/^\d{1,3}(?:[.,]\d{1,2})?$/D',$v))throw new DomainException('Puanlar en fazla iki ondalık basamaklı sayı olmalı.');return (int)round((float)str_replace(',','.',$v)*100);}
+ function structuredExam(mysqli $db,int $id,bool $lock=false):array{
+  $e=testQuery($db,"SELECT e.*,o.status offering_status,tm.status term_status,c.name,c.code,t.academic_year,t.semester FROM exams e JOIN course_offerings o ON o.id=e.offering_id JOIN courses c ON c.id=o.course_id JOIN academic_terms t ON t.id=o.term_id JOIN offering_term_status tm ON tm.offering_id=o.id WHERE e.id=? AND e.format IN ('written','mixed') AND EXISTS(SELECT 1 FROM account_course_access a WHERE a.offering_id=o.id AND a.account_id=?)".($lock?' FOR UPDATE':''),[$id,$_SESSION['account_id']])->get_result()->fetch_assoc();
+  if(!$e){http_response_code(404);exit('Sınav bulunamadı veya erişim yetkin yok.');}return $e;
+ }
+ function writableExam(array $e):void{if($e['offering_status']!=='active'||$e['term_status']!=='open')throw new DomainException('Kapalı veya arşivlenmiş dönemde değişiklik yapılamaz.');}
+ function structuredAudit(mysqli $db,string $action,int $id,$before,$after,string $reason):void{testQuery($db,'INSERT INTO audit_log(actor_id,action,entity_type,entity_id,before_json,after_json,reason) VALUES (?,?,?,?,?,?,?)',[$_SESSION['account_id'],$action,'exam',$id,json_encode($before,JSON_UNESCAPED_UNICODE),json_encode($after,JSON_UNESCAPED_UNICODE),$reason]);}
+ function structuredHeader(array $exam,string $title):void{echo '<!doctype html><html lang="tr"><head><link rel="icon" type="image/png" href="/bmu/assets/selcuk-logo.png?v=1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($title).'</title><link rel="stylesheet" href="../assets/dean.css"><link rel="stylesheet" href="../assets/teacher.css"><link rel="stylesheet" href="../assets/structured.css"><script src="/bmu/assets/form-validation.js?v=4" defer></script><link rel="stylesheet" href="../assets/teacher-workspace.css?v=1"><link rel="stylesheet" href="../assets/structured-workspace.css?v=3"></head><body class="teacher-screen structured-screen"><header><a href="./?course='.(int)$exam['offering_id'].'&amp;type='.h($exam['exam_type']).'">← Sınav hazırlığı</a><a href="history.php">Geçmiş sınavlar</a></header><main><div class="written-entry-heading"><div><h1>'.h($exam['name']).'</h1><p>'.h($exam['academic_year'].' · '.examTypes()[$exam['exam_type']]).'</p></div><a href="./?course='.(int)$exam['offering_id'].'">Yeni sınav girişi</a></div><section class="panel"><h2 class="written-screen-title">'.h($title).'</h2>';structuredSteps($exam,(basename($_SERVER['SCRIPT_NAME']??'')==='written-files.php'?'files':(basename($_SERVER['SCRIPT_NAME']??'')==='grading.php'?'grading':'questions')));}

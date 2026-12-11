@@ -1,0 +1,2 @@
+ALTER TABLE exam_results ADD COLUMN IF NOT EXISTS total_only_points DECIMAL(7,2) NULL;
+CREATE OR REPLACE VIEW result_totals AS SELECT r.id,r.exam_id,r.student_id,r.status,COALESCE(p.total_points,LEAST(100,COALESCE(r.total_only_points,SUM(s.points),0)+r.bonus_points)) total_points FROM exam_results r LEFT JOIN question_scores s ON s.result_id=r.id LEFT JOIN published_result_totals p ON p.result_id=r.id GROUP BY r.id,r.exam_id,r.student_id,r.status,p.total_points,r.bonus_points,r.total_only_points;

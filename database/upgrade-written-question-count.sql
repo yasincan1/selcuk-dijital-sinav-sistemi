@@ -1,0 +1,1 @@
+ALTER TABLE exams ADD COLUMN IF NOT EXISTS requested_question_count SMALLINT UNSIGNED NULL;

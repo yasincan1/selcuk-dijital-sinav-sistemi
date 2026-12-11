@@ -1,0 +1,11 @@
+USE universite_sinav;
+CREATE TABLE IF NOT EXISTS exam_outcome_thresholds (
+ exam_id BIGINT UNSIGNED PRIMARY KEY,
+ threshold_basis SMALLINT UNSIGNED NOT NULL DEFAULT 6000,
+ revision INT UNSIGNED NOT NULL DEFAULT 1,
+ updated_by BIGINT UNSIGNED NOT NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(exam_id) REFERENCES exams(id),
+ FOREIGN KEY(updated_by) REFERENCES user_accounts(id),
+ CHECK(threshold_basis<=10000)
+);

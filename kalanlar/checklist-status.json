@@ -1,0 +1,894 @@
+{
+  "updated": "6 Aralık 2026",
+  "groups": [
+    {
+      "id": "group1",
+      "title": "Dekanlık",
+      "tasks": [
+        {
+          "id": "group1-1",
+          "title": "Akademik yıl ve güz/bahar dönemi açma işlemini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Dönem açma ekranı mevcut; güncel verilerle bütün geçerli/geçersiz giriş senaryoları tekrar doğrulanmalı."
+        },
+        {
+          "id": "group1-2",
+          "title": "Dönem kapatma ve arşivleme işlemlerini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Dönem durumu artık fakülte bazında. Başka fakültenin aynı dönemi etkilenmeden kapatma HTTP testi geçti. Tüm yazma yollarının eşzamanlı kapatma kabulü bekliyor."
+        },
+        {
+          "id": "group1-3",
+          "title": "Bölüm tanımlama ekranını oluştur.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group1-4",
+          "title": "Bölüm başkanı atama işlemini oluştur.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group1-5",
+          "title": "Optik form şablonlarını tanımlama ekranını oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Optik şablonlar artık fakülte/dönem/yürürlük tarihine göre seçiliyor; gelecek sürüm erken kullanılamaz. Ayraçlı şablonla gerçek TXT analizinde sürüm kopyası ve standart şablon kaydı test edildi. Sabit genişlikli dosyanın tam kabulü ve görsel kontrol bekliyor."
+        },
+        {
+          "id": "group1-6",
+          "title": "Harf notu aralıklarını belirleme ekranını oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Aralık/katsayı ekranı eklendi. Kural kopyası korunması test edildi; tüm aralık doğrulamaları ve rapor eşitliği bekliyor."
+        },
+        {
+          "id": "group1-7",
+          "title": "Varsayılan sınav ağırlıklarını belirleme ekranını oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Özel ağırlık, büt ve sıfır vize ağırlığı hesap testleri geçti. Tüm rapor ve dönem kabul senaryoları bekliyor."
+        },
+        {
+          "id": "group1-8",
+          "title": "Fakülte ve bölüm raporlarına erişim sağla.",
+          "status": "done",
+          "test": "pending",
+          "note": "Raporlar ve üç format mevcut; yeni not kurallarıyla ekran/dosya eşitliği yeniden doğrulanmalı."
+        },
+        {
+          "id": "group1-9",
+          "title": "İşlem ve hata kayıtlarını görüntüleme ekranlarını oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "İşlem ve hata kayıt ekranları, filtreleme ve sayfalama mevcut; dekanlık menüsünden ayrı açılıyor. HTTP erişim kontrolü geçti. Hata senaryoları ve kayıt içeriğinin tam kabul testi bekliyor. Tüm kritik işlemlerin kaydedilmesi Güvenlik bölümünde ayrı izlenir."
+        }
+      ]
+    },
+    {
+      "id": "group2",
+      "title": "Bölüm başkanlığı",
+      "tasks": [
+        {
+          "id": "group2-1",
+          "title": "Bologna’dan dersleri ve ders öğrenme çıktılarını aktar.",
+          "status": "done",
+          "test": "partial",
+          "note": "118 ders kontrol edildi; 115 dersin 771 öğrenme çıktısı yeni Bologna sürümlerine kaydedildi. 3 derste kaynak çıktı belirtmiyor; veri uydurulmadı. Ayrıştırma, aynı aktarımda tekrar sürüm oluşturmama ve HTTP çıktı görüntüleme testleri geçti. Normal önizleme/onay akışının tam kabulü bekliyor."
+        },
+        {
+          "id": "group2-2",
+          "title": "Aktarılan ders kodu, adı, yarıyılı, kredi ve AKTS bilgilerini kontrol edilebilir hale getir.",
+          "status": "done",
+          "test": "partial",
+          "note": "Kod/ad/yarıyıl/kredi/AKTS ayrı kontrol ve gerekçeli yeni sürüm ekranı eklendi; eski/yeni önizleme var. 118 dersin teorik/uygulama saatleri aktarıldı. Kaynak ayrı yerel kredi belirtmediği için kredi boş tutulur, yetkili kullanıcı doğrulayabilir. Doğrulama, HTTP kayıt, eski sürüm/çıktı koruma ve eşzamanlı eski sürüm reddi testleri geçti; tam tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group2-3",
+          "title": "Bologna güncellemesinde eski ve yeni bilgileri karşılaştır; değişiklikleri onayla uygula.",
+          "status": "done",
+          "test": "partial",
+          "note": "Kod/ad/yarıyıl/kredi/AKTS, hoca ve öğrenme çıktıları eski/yeni önizlemede gösterilir. Gerekçe ve açık onay zorunlu; önizleme özeti değişirse kayıt reddedilir. HTTP önizleme, onaysız/değişmiş önizleme reddi ve değişmeyen dersi tekrar sürümlememe testleri geçti. Tam tarayıcı ve değişen çoklu ders kabulü bekliyor."
+        },
+        {
+          "id": "group2-4",
+          "title": "Derslere bir veya birden fazla öğretim elemanı atama işlemini oluştur.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group2-5",
+          "title": "Kurumsal servis yoksa yerel kullanıcı tanımlama, öğrenci listesi yönetimi ve şifre sıfırlama işlemlerini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Bölüm hesap oluşturma/şifre sıfırlama ve TXT/XLSX önizleme-onaylı ders listesi yönetimi eklendi. HTTP hesap/şifre/CSRF/menü; servis bölüm kapsamı, kapalı dönem, tekrar kayıt ve isim uyuşmazlığı testleri geçti. Yeni XLSX/TXT yüklemenin tam tarayıcı kabulü ve eşzamanlı istekler bekliyor."
+        },
+        {
+          "id": "group2-6",
+          "title": "Bölüm raporlarını görüntüle ve değerlendirmelerin tamamlanma durumunu takip et.",
+          "status": "done",
+          "test": "partial",
+          "note": "Bölüm raporları ve dönem/bölüm/durum filtreli değerlendirme takibi mevcut. Ders bazında eksik not, yayımlanan sonuç, sınav/analiz, eşleştirme bekleyen kayıt ve soru–çıktı kapsamı gösterilir. Temel durum hesapları, HTTP sayfa/menü/filtre ve yetkisiz bölüm reddi testleri geçti. Gerçek dosyalı çok dersli tam kabul ve görsel kontrol bekliyor."
+        }
+      ]
+    },
+    {
+      "id": "group3",
+      "title": "Öğretim elemanı",
+      "tasks": [
+        {
+          "id": "group3-1",
+          "title": "Öğretim elemanının kendi dersinde sınav oluşturmasını sağla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, açık uçlu ve karma sınav oluşturma akışları mevcut; sınıf listesi, soru/puan dağılımı, not girişi, çıktı eşleştirmesi ve yayımlama üzerinden denendi."
+        },
+        {
+          "id": "group3-2",
+          "title": "Soru dosyası, optik dosya ve öğrenci listesi yükleme işlemlerini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "PDF/DOCX sınav kâğıdı, test için TXT optik dosyası ve TXT/XLSX öğrenci listesi yüklenir. Aynı dersin kayıtlı sınıf listesi sonraki sınavlarda yeniden kullanılabilir; farklı liste seçilebilir."
+        },
+        {
+          "id": "group3-3",
+          "title": "Cevap anahtarını elle girme ve AI ayrıştırmasını onaylama işlemlerini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test anahtarı elle veya onaylı Gemini kâğıt ayrıştırmasından dolduruluyor. Klasik/karma sorularda tür, metin, cevap ve puanlar önizlenip öğretmen onayıyla kaydediliyor. Gerçek 12 soruluk Gemini yanıtı doğrulandı; tüm ekranların uçtan uca kabulü bekliyor."
+        },
+        {
+          "id": "group3-4",
+          "title": "Açık uçlu sınavlarda her öğrenciye soru soru puan girme işlemini oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Klasik ve karma sınavda soru soru puan, yalnız toplam puan ve TXT/XLSX dosyasından toplu soru puanı girişi var. Önizleme/onay ve tekrar onayda çift kayıt engeli denendi."
+        },
+        {
+          "id": "group3-5",
+          "title": "Sonradan değiştirilen not için gerekçe yazılmasını zorunlu tut.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group3-6",
+          "title": "Soru–öğrenme çıktısı eşleştirmelerini öğretmen onayına sun.",
+          "status": "done",
+          "test": "partial",
+          "note": "Öğretmen soruları Bologna öğrenme çıktılarıyla API kullanmadan eşleştirebilir; AI önerisi de öğretmen onayından önce kesinleşmez."
+        },
+        {
+          "id": "group3-7",
+          "title": "Öğretmenin analizleri incelemesini ve raporları indirmesini sağla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, klasik ve karma sınavlarda ortak analiz görünümü; öğrenci/soru/çıktı istatistikleri ile PDF, Excel ve Word indirmeleri mevcut. Toplam notla girilen kayıtların analizde sayılması ayrıca düzeltilmeli."
+        },
+        {
+          "id": "group3-8",
+          "title": "Derse yardımcı öğretim elemanı atama ve yetkisini kaldırma işlemlerini oluştur.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        }
+      ]
+    },
+    {
+      "id": "group4",
+      "title": "Yardımcı öğretim elemanı",
+      "tasks": [
+        {
+          "id": "group4-1",
+          "title": "Yardımcı yetkisini öğretim elemanı rolünün alt yetkisi olarak tanımla.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group4-2",
+          "title": "Yardımcıya yalnız atandığı ders ve dönemde sınav, puanlama, eşleştirme ve rapor işlemlerini aç.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group4-3",
+          "title": "Yardımcının başka yardımcı atamasını engelle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group4-4",
+          "title": "Yardımcının bölüm ve fakülte ayarlarını değiştirmesini engelle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        }
+      ]
+    },
+    {
+      "id": "group5",
+      "title": "Ortak yetki, sürüm ve dönem kuralları",
+      "tasks": [
+        {
+          "id": "group5-1",
+          "title": "Her kullanıcının erişimini yetkili olduğu ders ve bölümlerle sınırla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Dekanlık fakülte üyeliği ve bölüm/ders/hesap kapsamı eklendi. Raporlar, dışa aktarımlar, Bologna, öğrenci/hesap yönetimi, not kuralları, optik şablonlar, kayıtlar ve veri görünümü sunucuda filtreleniyor. Dönem durumu fakülteye ayrıldı. İki fakülteli sentetik testte GET/POST, üç rapor formatı, paylaşılan hesap, bölüm ve öğretmen sınırı testleri geçti. Tüm uç noktaların eşzamanlı yetki değişikliği kabulü bekliyor."
+        },
+        {
+          "id": "group5-2",
+          "title": "Merkezi kural değişikliklerini yürürlük tarihi ve dönemle sürümle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Merkezi not aralıkları/ağırlıkları ve optik şablonlar fakülte + dönem + yürürlük tarihiyle değiştirilemez sürümler oluşturur. Planlı sürümler erken uygulanmaz; başka döneme taşınmaz. Not kopyasında kural sürümü/dönem/tarih, analizde şablon sürümü/dönem/tarih kaydedilir. Tarih/dönem seçimi, donmuş kuralın korunması, HTTP planlı kayıt, kapalı dönem reddi, gerçek TXT analizi, gelecekteki şablon ID reddi ve eski analiz kopyasının korunması testleri geçti."
+        },
+        {
+          "id": "group5-3",
+          "title": "Kesinleşmiş geçmiş sonuçların yeni kurallarla kendiliğinden değişmesini engelle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Not yayımı ve dönem kapatma sırasında sorular/puanlar, anahtar/kitapçık/iptal verileri, Bologna çıktı kopyası, eşleştirmeler, başarı eşiği, istatistikler ve rapor üst bilgileri sabit geçmiş kopyasına alınır. Ekran/PDF/Excel/Word bu kopyayı kullanır. Test, klasik ve karma yayımı; sonraki ayar değişiklikleri, birleştirilmiş notun korunması, eşik/eşleştirme düzenleme reddi, tekrar yayım engeli ve kopya bütünlüğü testleri geçti. Mevcut eski kayıtlara bugün itibarıyla başlangıç kopyası alındı; geçmişte saklanmamış değerler uydurulmadı."
+        },
+        {
+          "id": "group5-4",
+          "title": "Geçmiş dönem kayıtlarını arşivle ve karşılaştırılabilir şekilde sakla.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group5-5",
+          "title": "Kurumsal kimlik/personel servisi bulunmadığında yerel yönetimle çalışmayı sağla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Bölüm hesap oluşturma/şifre sıfırlama ve TXT/XLSX önizleme-onaylı ders listesi yönetimi eklendi. HTTP hesap/şifre/CSRF/menü; servis bölüm kapsamı, kapalı dönem, tekrar kayıt ve isim uyuşmazlığı testleri geçti. Yeni XLSX/TXT yüklemenin tam tarayıcı kabulü ve eşzamanlı istekler bekliyor."
+        }
+      ]
+    },
+    {
+      "id": "group6",
+      "title": "Sınav hazırlama ve dosyalar",
+      "tasks": [
+        {
+          "id": "group6-1",
+          "title": "Çoktan seçmeli, açık uçlu ve karma sınav türlerini destekle.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, açık uçlu ve karma biçimler mevcut. Karma sınavda test yanıtı ile klasik soru puanı aynı dosyadan okunuyor; 10 test + 2 klasik örneğiyle gerçek veri akışı denendi."
+        },
+        {
+          "id": "group6-2",
+          "title": "Ara sınav, final, bütünleme, proje, ödev, uygulama ve kısa sınav bileşenlerini destekle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Vize/final/bütünlemeye proje, ödev, uygulama ve kısa sınav eklendi. Oluşturma, test/klasik/karma puanlama, yayımlama, geçmiş, raporlar, dönem sonucu ve değerlendirme takibi destekler. Tüm bileşen ağırlıkları toplam %100; bütünleme yalnız final yerine geçer. Altı bileşenli HTTP oluşturma/not/yayım ve SQL ağırlıklı sonuç (76), proje Excel/PDF/Word ve eski %40/%60 testleri geçti."
+        },
+        {
+          "id": "group6-3",
+          "title": "PDF/Word soru dosyası, TXT optik dosya ve XLSX öğrenci listesi yüklemeyi destekle.",
+          "status": "done",
+          "test": "partial",
+          "note": "PDF/DOCX sınav kâğıdı, TXT optik ve TXT/XLSX sınıf listesi mevcut. Kayıtlı liste aynı dersin sonraki sınavında yeniden kullanılıyor; dosya bütünlüğü ve erişim kontrolleri var."
+        },
+        {
+          "id": "group6-4",
+          "title": "Cevap anahtarını öğretim elemanı onaylamadan kesinleştirme.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test anahtarı öğretmen kaydından sonra kullanılıyor. Klasik/karma soru puanları ve metinleri soru dağılımı adımında kaydediliyor."
+        },
+        {
+          "id": "group6-5",
+          "title": "Optik kayıtları öğrenci numarası ve kitapçık türüne göre eşleştir.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-6",
+          "title": "Boş ve çift işaretli cevapları işle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-7",
+          "title": "Şüpheli öğrenci eşleşmelerini kullanıcı onayı olmadan birleştirme.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-8",
+          "title": "Yeni optik form şablonlarını kod değiştirmeden tanımlanabilir hale getir.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-9",
+          "title": "Ham sınav notunu soru puanlarından hesapla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test soruları anahtara göre, klasik sorular girilen puanlara göre, karma sınav ikisini birleştirerek ham toplamı hesaplıyor. Toplu yükleme önizlemesinde soru ve toplam puanlar gösteriliyor."
+        },
+        {
+          "id": "group6-10",
+          "title": "İptal soru, birden fazla doğru şık ve farklı kitapçıkları destekle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-11",
+          "title": "Proje ve bonus puanı işlemlerini destekle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Proje değerlendirme bileşeni ve öğrenci bazlı bonus tamamlandı. Test/klasik/karma/projede gerekçeli bonus, 100 puan sınırı, eşzamanlı değişiklik kontrolü, yayın sonrası koruma ve Excel/Word/PDF raporları test edildi. Bonus soru puanlarını ve öğrenme çıktısı başarısını değiştirmez."
+        },
+        {
+          "id": "group6-12",
+          "title": "Her not değişikliğinde eski/yeni değer, kullanıcı, tarih ve gerekçe sakla.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-13",
+          "title": "Dersin ve üniversitenin değerlendirme esaslarına göre sınav ağırlıklarını ayarlanabilir yap.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-14",
+          "title": "Bütünlemenin final yerine geçmesini hesaplamaya dahil et.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group6-15",
+          "title": "Kayıtlı sınıf listesini aynı dersin sonraki sınavlarında yeniden kullan.",
+          "status": "done",
+          "test": "partial",
+          "note": "Aynı ders/dönem listesini yeniden yüklemeden kullanma ve gerekirse farklı liste yükleme seçeneği mevcut. Test ve klasik dosya ekranları ortak düzene getirildi."
+        },
+        {
+          "id": "group6-16",
+          "title": "Klasik ve karma sınav notlarını dosyadan toplu aktar.",
+          "status": "done",
+          "test": "partial",
+          "note": "TXT/XLSX soru puanları öğrenci numarasıyla eşleşir; karma sınavda test yanıtları A–E, klasik puanlar sayısal girilir. Önizleme, onay ve yinelenen onay koruması mevcut."
+        },
+        {
+          "id": "group6-17",
+          "title": "Onaylanan notları yayımla ve yayımlanmış sınavdan doğrudan analize git.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test ve klasik/karma sınavlarda onayla-yayımla akışı ortaklaştırıldı. Yayımlanmış sınavı aç düğmesi analiz raporuna yönlendirir."
+        }
+      ]
+    },
+    {
+      "id": "group7",
+      "title": "Yapay zekâ ve öğrenme çıktıları",
+      "tasks": [
+        {
+          "id": "group7-1",
+          "title": "Soru dosyasından soru numarası, metin, seçenek, cevap ve puanları AI ile ayrıştır.",
+          "status": "done",
+          "test": "partial",
+          "note": "Gemini PDF/DOCX kâğıttan soru numarası, tür, metin, A–E seçenekler, belgede varsa cevap ve azami puanı ayıklıyor. Öğretmen önizlemede düzeltip onaylıyor; test anahtarına veya klasik/karma soru dağılımına aktarılıyor. 10 test + 2 klasik örnek PDF gerçek Gemini isteğinde 12/12 okundu; tam tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-2",
+          "title": "Ayrıştırmada görsel, denklem, kod ve tabloları mümkün olduğunca koru.",
+          "status": "done",
+          "test": "partial",
+          "note": "PDF özgün sayfa düzeniyle gönderiliyor ve öğretmen önizlemesinde yan yana açılıyor. DOCX paragraf sırasını, Markdown tabloları, yaygın Word denklemlerini, kod bloklarını ve gömülü PNG/JPEG/WebP görsellerini Gemini'ye iletiyor; görsel G kimlikleri onaylı soru kaydında tutuluyor. Yapay bir DOCX ile yerel aktarım ve gerçek Gemini ayrıştırması doğrulandı; karmaşık belgelerle tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-3",
+          "title": "Okunamayan içeriği uydurma; kullanıcıya bildir ve düzeltme imkânı ver.",
+          "status": "done",
+          "test": "partial",
+          "note": "Gemini eksik/okunamayan soruları boş ve uyarılı önizlemede bırakıyor; yinelenen numaraları belirtiyor. Öğretmen soru metni, tür, seçenek, cevap ve puanı belgeyle karşılaştırıp düzeltiyor; eksik zorunlu alanlar onaylanmıyor. Yanlış AI metninin öğretmen düzeltmesiyle onaylandığı, eksik sorunun onaylanmadığı ve geçersiz çıktı önerisinin reddedildiği servis testleri geçti. Gerçek tarayıcı akışı kabulü bekliyor."
+        },
+        {
+          "id": "group7-4",
+          "title": "Her soruyu Bologna ders öğrenme çıktılarıyla ilişkilendiren AI önerisi üret.",
+          "status": "done",
+          "test": "partial",
+          "note": "Gemini bağlantısı ve soru–Bologna çıktısı önerisi mevcut. Geçici HTTP 503 için yeniden deneme var; gerçek belgeyle kararlı uçtan uca kabul bekliyor."
+        },
+        {
+          "id": "group7-5",
+          "title": "Eşleştirme önerisinde birincil/ikincil ilişki ve kısa gerekçe göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Gemini her soru için bir birincil ve gerekirse ikincil öğrenme çıktıları, yüzde puan payı ve her ilişkiye kısa gerekçe öneriyor. Önizlemede ilişki türü/pay/gerekçe gösteriliyor; öğretmen onayında çoklu bağlantılar kaydediliyor. Pay toplamı %100, tek birincil, yinelenen/geçersiz çıktı ve boş gerekçe doğrulaması test edildi. Gerçek Gemini denemesinde iki çıktı için %50 birincil/%50 ikincil ve ayrı gerekçeler üretildi; tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-6",
+          "title": "Öğretmene öneriyi kabul etme, düzenleme ve silme işlemlerini sun.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, klasik ve karma akışlarında soru önerisi ayrı ayrı kabul ediliyor, ilişkileri/puan payları/gerekçeleri düzenleniyor veya öneri siliniyor. Silinen öneriye yeni çıktı eklenebiliyor. İncelenmeyen ya da silinen öneri test akışında son onayı engelliyor; klasik/karma akışında yalnız kabul edilmiş veya düzenlenmiş öneriler eşleştirme alanına aktarılıyor. Kabul/düzenle/sil/yeniden ekle ve geçersiz pay testleri geçti; gerçek tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-7",
+          "title": "Birden fazla çıktıyı ölçen sorunun puan paylaşımını açıkça tanımla; çift sayımı engelle.",
+          "status": "done",
+          "test": "partial",
+          "note": "Manuel ve Gemini önerili çoklu ilişkilerde soru başına pay toplamı %100 ve tam bir birincil çıktı zorunlu. Her ilişki ayrı payla kaydediliyor; aynı çıktı iki kez veya toplamı aşan pay kabul edilmiyor. Servis testleri geçti, tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-8",
+          "title": "Başarı verilerinden soru, oran ve çıktıyla gerekçeli iyileştirme önerileri üret.",
+          "status": "done",
+          "test": "partial",
+          "note": "Sınav analiz raporunda düşük başarı gösteren etkin sorular için soru oranı, öğrenci sayısı ve ölçülmüş eşleşen öğrenme çıktısı ortalamasıyla gerekçeli iyileştirme önerileri üretiliyor. İptal sorular ve 5'ten az sonuç dışarıda; test ve klasik sorulara uygun somut eylem gösteriliyor. Servis testleri geçti, tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-9",
+          "title": "Öğretmenin iyileştirme önerisini kabul/düzenlemesini veya kendi değerlendirmesini yazmasını sağla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Öğretmen analiz raporunda soru önerisini kabul edebiliyor, metnini düzenleyebiliyor veya sınava ait kendi değerlendirmesini yazabiliyor. Karar, gerekçe anlık kopyası ve öğretmen metni veritabanında saklanıp rapor yeniden açıldığında gösteriliyor. PHP ve şema kontrolleri geçti; gerçek tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-10",
+          "title": "AI sonucunu öneri olarak tut; notları otomatik değiştirme, nihai kararı öğretmene bırak.",
+          "status": "done",
+          "test": "partial",
+          "note": "Gemini yalnız öneri üretir; not değiştirmez. Eşleştirmeler öğretmen kaydıyla kesinleşir; API başarısız olursa elle eşleştirme kullanılabilir."
+        },
+        {
+          "id": "group7-11",
+          "title": "Kullanılan AI modeli ve sürümünü kaydet.",
+          "status": "done",
+          "test": "partial",
+          "note": "Soru ayrıştırması ile test/klasik/karma çıktı eşleştirme önerilerinde Gemini model kimliği üretim anında taslağa sabitleniyor. Onaylanan soru ayrıştırmasında belge ve model; onaylanan çıktı eşleştirmelerinde model sağlayıcısı, model kimliği, belge ID ve SHA-256 kalıcı kayda geçiyor. Eski taslaklarda model uydurulmuyor. Kod testleri geçti; tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-12",
+          "title": "AI’ya gönderilen verileri kimliksizleştir; onaysız kişisel veri aktarımını engelle.",
+          "status": "partial",
+          "test": "partial",
+          "note": "Üç AI akışında açık onay sunucuda zorunlu; iyileştirme isteği yalnız toplu ölçümler içeriyor. PDF/DOCX metni, ders bilgisi ve Bologna çıktı metni e-posta, telefon, 8–11 haneli numara ve etiketli ad-soyad açısından denetleniyor. DOCX yazar/son düzenleyen ve PDF standart yazar özelliği de aktarım öncesi reddediliyor. Servis ve metadata testleri geçti; tarayıcıda iyileştirme onayı boşken gönderim engellendi. Görsel içindeki yazı, serbest metindeki etiketsiz isimler ve PDF'nin tüm olası gömülü metadata biçimleri güvenilir biçimde saptanamadığından öğretmenin belge kontrolü onayı korunuyor; belge akışlarının tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group7-13",
+          "title": "Gemini olmadan soru–öğrenme çıktısı eşleştirmesi yap.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, klasik ve karma sınavda öğretmen Bologna çıktısını soruya elle bağlayabilir; sınav kâğıdı yükleme veya API sonucu zorunlu değildir."
+        }
+      ]
+    },
+    {
+      "id": "group8",
+      "title": "Analizler",
+      "tasks": [
+        {
+          "id": "group8-1",
+          "title": "Sınıf ortalaması, medyan, standart sapma, en düşük ve en yüksek puanı hesapla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Ortalama, medyan, standart sapma, min/maks ve puan dağılımı ortak analiz sayfasında mevcut. Yalnız toplam not girilen öğrencilerin analize katılması eksik."
+        },
+        {
+          "id": "group8-2",
+          "title": "Katılım, başarı dağılımı, geçme oranı ve harf notu dağılımını göster.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-3",
+          "title": "Soru bazında doğru/yanlış/boş oranlarını ve şık tercihlerini göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Test ve karma sınavlarda doğru/yanlış/boş, seçenek ve kitapçık dağılımları analizde gösteriliyor."
+        },
+        {
+          "id": "group8-4",
+          "title": "Açık uçlu soru puan dağılımlarını göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Klasik ve karma sınavlarda soru puanları analizde gösteriliyor; yalnız toplam not girilen öğrenciler soru istatistiğine katılamaz."
+        },
+        {
+          "id": "group8-5",
+          "title": "Yeterli veri varsa madde güçlüğü ve ayırt edicilik hesapla.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-6",
+          "title": "Çıktı başına ölçen soru sayısı, toplam puan, başarı oranı ve ilişkili öğrenci sayısını göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Soru–çıktı eşleşmeleri ve çıktı başarısı analiz sayfasında hesaplanıyor. Karma sınavdaki 12 soru için eşleştirme akışı denendi."
+        },
+        {
+          "id": "group8-7",
+          "title": "Çıktı başarısının hangi sorulardan nasıl hesaplandığını görünür yap.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-8",
+          "title": "Öğrenme çıktısı başarı eşiklerini ayarlanabilir yap.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-9",
+          "title": "Ölçülmeyen veya veri yetersiz çıktıları uygun durum etiketiyle göster.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-10",
+          "title": "Öğrenci bazında cevap, doğru yanıt, puan ve çıktı başarısını göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Öğrenci seçilerek soru yanıtları, alınan puanlar ve çıktı başarısı incelenebiliyor. Toplam notla girilen kayıtlarda yalnız toplam puan analizi ayrıca ele alınmalı."
+        },
+        {
+          "id": "group8-11",
+          "title": "Yüksek/orta/düşük başarıyı temsil eden örnek sınav kâğıtları sun.",
+          "status": "done",
+          "test": "partial",
+          "note": "Analiz raporu gerçek tamamlanmış sonuçlardan yüksek (80–100), orta (50–79) ve düşük (0–49) başarı aralıklarının ortasına yakın birer dijital cevap kâğıdı seçiyor. Örnek açılınca mevcut öğrenci soru cevap/puan incelemesi gösteriliyor; boş aralık için örnek uydurulmuyor. Fiziksel taranmış kâğıt saklanmadığından bunlar dijital cevap kayıtlarıdır. Servis testi geçti, tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group8-12",
+          "title": "Toplu raporlarda öğrenci kimliklerini gizle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group8-13",
+          "title": "Tek final ve proje ağırlıklı dersler dahil ders planına göre dönem sonu sonuçlarını birleştir.",
+          "status": "done",
+          "test": "partial",
+          "note": "Tek final, proje ağırlıklı ve altı bileşenli hesap mevcut. Öğretmen açık ve henüz notu kesinleşmemiş ders/şube için %100 toplamlı özel ağırlık planını dönem sonu ekranında düzenleyebiliyor. Dönem sonu hesapları ve karşılaştırma bu planı kullanıyor; ilk not yayımında plan kurallarla birlikte sabitleniyor. Ağırlık servis testi geçti; eski veritabanı fixture testi eksik öğrenci kaydı nedeniyle çalışmadı ve yeni planın tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group8-14",
+          "title": "Dönem sonu sonuçlarını geçmiş dönemlerle karşılaştır; değişen çıktı tanımlarını belirt.",
+          "status": "done",
+          "test": "partial",
+          "note": "Dönem sonu ortalama ve başarı oranı karşılaştırmasına, onaylı sonuçlu sınavlarda sabitlenen öğrenme çıktısı kopyalarının karşılaştırması eklendi. Seçili dönemle diğer dönem/şubeler arasında çıktı kodu ve açıklamasına göre eklenen, kaldırılan ve tanımı değişen çıktılar eski/yeni metinleriyle gösteriliyor. Kopya yoksa karşılaştırılamadığı açıkça belirtiliyor; birden fazla sürüm varsa en son sürüm seçimi bildiriliyor. Fark servis testi geçti, tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group8-15",
+          "title": "İstatistikleri, grafikleri ve iyileştirme raporlarını üret.",
+          "status": "done",
+          "test": "partial",
+          "note": "İstatistikler ve grafikler mevcut. Veri temelli öneriler, öğretmenin kabul/düzenleme/kendi değerlendirmesi Excel, PDF ve Word raporlarına eklendi. Yalnız toplam notlar genel istatistik ve dağılıma dahil; soru/çıktı analizinin dışında. Birim testleri geçti, gerçek toplam-not kaydıyla ekran ve indirme kabulü bekliyor."
+        },
+        {
+          "id": "group8-16",
+          "title": "Yalnız toplam puanla girilen klasik notları genel analize kat.",
+          "status": "done",
+          "test": "partial",
+          "note": "Yalnız toplam puan kayıtları canlı genel analizde öğrenci sayısı, ortalama ve dağılıma katılıyor; soru ve çıktı istatistiğine katılmıyor. İndirme ve öğrenci incelemesinde kapsam açıkça gösteriliyor. Veritabanı işleminde geçici toplam not ve soru bazlı notla canlı analiz testi geçti; ekran kabulü bekliyor. Eski sabit rapor kopyaları değiştirilmez."
+        }
+      ]
+    },
+    {
+      "id": "group9",
+      "title": "Raporlama, MÜDEK ve soru bankası",
+      "tasks": [
+        {
+          "id": "group9-1",
+          "title": "Sınav, öğrenci performansı, ders öğrenme çıktısı, dönem değerlendirme, iyileştirme, bölüm ve fakülte raporlarını oluştur.",
+          "status": "done",
+          "test": "partial",
+          "note": "Sınav, öğrenci performansı, ders öğrenme çıktısı, dönem değerlendirme, bölüm ve fakülte raporları mevcut. Öğretmenin kabul/düzenleme/kendi değerlendirmesi ayrı iyileştirme raporu olarak PDF, Excel ve Word biçiminde indirilebilir; bekleyen taslaklar dışarıda tutulur. Canlı sınav raporu kapsamı ile iyileştirme Excel/Word içerik testleri geçti; tüm ekran ve PDF kabulü bekliyor."
+        },
+        {
+          "id": "group9-2",
+          "title": "Raporları PDF, Excel ve Word olarak indirilebilir yap.",
+          "status": "done",
+          "test": "partial",
+          "note": "Analiz PDF, Excel ve Word olarak indirilebiliyor. Ekran ve dosya tutarlılığının bütün sınav biçimlerinde kabul kontrolü bekliyor."
+        },
+        {
+          "id": "group9-3",
+          "title": "Rapor başlığına yıl, dönem, bölüm, ders, öğretim elemanı, sınav türü ve rapor tarihini ekle.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group9-4",
+          "title": "İndirilen raporlarla ekrandaki değerlerin aynı olmasını sağla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Rapor verileri ortak hesap kaynaklarından hazırlanıyor; ekran ve PDF/Excel/Word karşılaştırmasının tüm biçimlerde tam kabulü bekliyor."
+        },
+        {
+          "id": "group9-5",
+          "title": "İyileştirme için kararlaştırılan önlemleri ve sonraki dönemlerdeki etkilerini kaydet.",
+          "status": "done",
+          "test": "partial",
+          "note": "Öğretmen onayladığı/düzenlediği değerlendirmeyi dönem ve sınav kaynağıyla önlem olarak kaydedebilir. Aynı dersin sonraki döneminde gözlenen başarıyı, öğretmen değerlendirmesini ve uygulama kanıtını kaydedip yüzde puan farkını görebilir; kayıtlar iyileştirme raporuna eklenir. Veritabanı ve yetkili ekran testleri geçti, tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group9-6",
+          "title": "Mimariyi ileride program çıktısı eşleştirmesine uygun tasarla.",
+          "status": "done",
+          "test": "passed",
+          "note": "Bölüme ait sürümlü program çıktısı, ders çıktısı–program çıktısı ağırlıklı bağlantı ve sınavın sabit sürümüne bağlanan JSON kopyası için veritabanı katmanı eklendi. Sürüm uyumu ve pay kuralları doğrulanıyor; mevcut ders çıktısı sonuçlarından program çıktısı projeksiyonu hazır. Sentetik hesap ve canlı veritabanı bütünlük testleri geçti. Kullanıcı arayüzü ve program çıktısı raporu sonraki uygulama işidir."
+        },
+        {
+          "id": "group9-7",
+          "title": "Tekrar kullanılan soruların geçmiş başarısını soru bankasında izle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Öğretmen aynı dersin sınav sorularını ortak banka kaydına açıkça bağlayabiliyor. Yalnız yayımlanmış, soru bazlı puanların sabit analiz kopyalarından dönem/sınav bazında öğrenci sayısı, normalize ortalama başarı ve tam/sıfır puan sayıları gösteriliyor. Klasik ve test sınavlarında, iki kullanımlı gerçek veritabanı testi geçti."
+        },
+        {
+          "id": "group9-8",
+          "title": "Soru bankasında erişim ve gizlilik kurallarını uygula.",
+          "status": "done",
+          "test": "passed",
+          "note": "Soru bankası yalnız öğretmen oturumunda açılır; ders erişimi listeleme, soru geçmişi ve kayıt sırasında doğrulanır. Başka ders/sınav ilişkisi kurulamaz. Banka kaydına mevcut öğrenci adı/numarası veya e-posta girilmesi engellenir; başarı geçmişi yalnız toplu yayımlanmış istatistik gösterir. Yeni kayıt ve bağlantılar denetim günlüğüne yazılır. Yetkisiz geçmiş, kimlik filtresi ve sözdizimi testleri geçti."
+        }
+      ]
+    },
+    {
+      "id": "group10",
+      "title": "Güvenlik ve veri bütünlüğü",
+      "tasks": [
+        {
+          "id": "group10-1",
+          "title": "Ders ve bölüm bazında erişim kontrolü uygula; kurumsal kimlik doğrulamayı varsa tercih et.",
+          "status": "done",
+          "test": "partial",
+          "note": "Dekanlık fakülte üyeliği ve bölüm/ders/hesap kapsamı eklendi. Raporlar, dışa aktarımlar, Bologna, öğrenci/hesap yönetimi, not kuralları, optik şablonlar, kayıtlar ve veri görünümü sunucuda filtreleniyor. Dönem durumu fakülteye ayrıldı. İki fakülteli sentetik testte GET/POST, üç rapor formatı, paylaşılan hesap, bölüm ve öğretmen sınırı testleri geçti. Tüm uç noktaların eşzamanlı yetki değişikliği kabulü bekliyor."
+        },
+        {
+          "id": "group10-2",
+          "title": "Şifreleri açık metin saklama; tahmin edilebilir varsayılan şifre kullanma.",
+          "status": "done",
+          "test": "passed",
+          "note": "84 mevcut hesabın ortak deneme şifresi benzersiz rastgele şifreyle değiştirildi; veritabanında yalnız hash saklanıyor. Giriş ekranındaki açık deneme bilgileri kaldırıldı. Yeni hesap ve sıfırlama işlemleri en az 15 karakterlik, yaygın şifreleri reddeden sunucu tarafı denetimden geçiyor; örnek hesap betikleri rastgele ilk şifre üretiyor. Eski şifreyle giriş reddi, yeni şifreyle giriş, hash biçimi ve politika testleri doğrulandı."
+        },
+        {
+          "id": "group10-3",
+          "title": "Kritik işlemleri, not değişikliklerini ve yardımcı atamalarını denetim kaydına yaz.",
+          "status": "done",
+          "test": "partial",
+          "note": "Not girişi, toplu not içe aktarma, cevap anahtarı, sınav kurulumu, yayınlama, ders planı, yardımcı ataması, öğrenci eşleştirmesi, iyileştirme değerlendirmeleri ve şifre sıfırlama işlemleri kullanıcı kimliği, zaman damgası, eski/yeni değer ve gerekçeyle aynı veritabanı işleminde kaydediliyor. Şifreler yerine hash parmak izi tutuluyor. Sözdizimi, denetim kaydı alanları ve işlem geri alma testi geçti; tüm arayüz yollarının uçtan uca kabulü bekliyor."
+        },
+        {
+          "id": "group10-4",
+          "title": "Bologna çıktıları, cevap anahtarları, optik şablonlar ve not kurallarını sürümle.",
+          "status": "done",
+          "test": "partial",
+          "note": "Bologna/çıktı, analiz anahtarı, optik şablon ve not kuralı kopyaları var; tüm akışlarda değişmezlik kabulü bekliyor."
+        },
+        {
+          "id": "group10-5",
+          "title": "Arşivdeki dönemlerin yeni ayarlardan etkilenmesini engelle.",
+          "status": "done",
+          "test": "passed",
+          "note": "Dönem kapanırken/arşivlenirken not kuralı ve değerlendirme raporu kopyaları sabitlenir. Sonraki merkezi ayarlar bu kopyaları değiştirmez. Test/klasik/karma geçmiş raporları ve yeni kuraldan etkilenmeyen birleşik sonuç kontrol edildi."
+        },
+        {
+          "id": "group10-6",
+          "title": "KVKK ve kurum bilgi güvenliği kurallarını uygula.",
+          "status": "partial",
+          "test": "partial",
+          "note": "Rol ve ders kapsamı, AI aktarım onayı ve kişisel veri denetimi, özel dosya saklama alanı, güvenli oturum çerezi, hareketsizlik sınırı ve güvenlik başlıkları mevcut. Config ve geçici dosya klasörleri doğrudan HTTP erişimine kapatıldı (403); ana bağlantı ve hata izleme aynı canlı ortam veritabanı kuralını kullanıyor. Giriş sayfası (200), yetkisiz dosya erişimi, AI gizlilik, parola ve denetim kaydı kontrolleri geçti. Kurumun onaylı aydınlatma metni, saklama/imha süreleri ve olay müdahale politikası olmadan kurumsal uyum kabulü verilemez."
+        },
+        {
+          "id": "group10-7",
+          "title": "Yedekleme, veri kurtarma ve işlem geri alma mekanizmalarını oluştur.",
+          "status": "partial",
+          "test": "partial",
+          "note": "Web dışındaki erişimi sınırlandırılmış SQL yedekleri, SHA-256 manifesti, 30 günlük saklama ve güvenlik kopyalı tam geri yükleme mevcut. 5 Aralık 12.09 yedeği 66 tabloluk deneme kurtarmasında doğrulandı. Günlük Windows görevi kaçırılan tetiklemeyi yeniden deneyecek ve pilde çalışacak şekilde güncellendi; gerçek 02.00 otomatik tetiklemesi henüz gözlenmedi. Açık uçlu/karma sınavda yayımlanmamış tek öğrenci notunun ilk girişi, son düzeltmesi veya toplu aktarımdaki öğrenci satırı denetim kaydı ve revizyon kontrolüyle geri alınabiliyor. Eski toplu aktarım kayıtları eksik denetim verisi nedeniyle geri alınmıyor. Geri alma testleri veritabanı işlemi içinde yapılıp geri çevrildi. Yayımlanmış notlar ve diğer kayıt türlerinde tek kayıt geri alma henüz yok."
+        },
+        {
+          "id": "group10-8",
+          "title": "İlk kurulum Teknoloji Fakültesinde olsa da çok fakülteli kullanıma uygun tasarla.",
+          "status": "done",
+          "test": "partial",
+          "note": "Fakülteye bağlı bölüm, dönem, not kuralı, optik şablon ve rapor kapsamı kullanılıyor. Personel rehberindeki Teknoloji Fakültesi sabiti kaldırıldı; fakülte filtresi ve yetkili fakülte adları eklendi. Bölüm başkanı ve ders personeli atamalarında hedef öğretmenin ilgili fakülte kapsamı sunucuda doğrulanıyor, seçim listesi de yetkili fakültelerle sınırlı. Yönetim işlem kayıtları bölüm/dersin fakültesine bağlanıyor. Geçici ikinci fakülteyle erişim ayrımı ve bağımsız dönem durumu testi geçti; test verisi geri alındı. İki fakülteyle tarayıcı üzerinden uçtan uca kabul henüz yapılmadı."
+        }
+      ]
+    },
+    {
+      "id": "group11",
+      "title": "Geliştirme sırası",
+      "tasks": [
+        {
+          "id": "group11-1",
+          "title": "Önce roller, yardımcı yetkisi ve dönem/bölüm yönetimini tamamla. [Kritik]",
+          "status": "done",
+          "test": "partial",
+          "note": "Öğrenci, öğretmen ve dekan rolleri; bölüm başkanlığı ve ders bazlı yardımcı alt yetkisi uygulanıyor. Dekanlık fakülte kapsamında bölüm ve dönem açma/kapatma/arşivleme yapıyor; yardımcı yalnız atandığı derse erişiyor ve başka yardımcı atayamıyor. Yönetim ve sorumlu öğretmen atama yollarında hedef öğretmenin ilgili fakültede ve etkin olduğu sunucuda doğrulanıyor; seçim listeleri kapsamla sınırlı. Kapsamı sonradan kaldırılmış yardımcıların yetkisi yine geri alınabiliyor. Geçici atamayla ders erişiminin açılması, devir yetkisinin açılmaması ve geri alma; ikinci fakülteyle erişim ve bağımsız dönem durumu testleri geçti. Tam tarayıcı rol/dönem/bölüm kabulü bekliyor."
+        },
+        {
+          "id": "group11-2",
+          "title": "Ardından Bologna aktarımı ve ders/öğretim elemanı eşleştirmesini tamamla. [Kritik]",
+          "status": "partial",
+          "test": "partial",
+          "note": "Bologna ders, öğretim elemanı adı ve öğrenme çıktısı sürümleri aktarılıyor; mevcut dönem/şube derslerine ek öğretim elemanı veya yardımcı atanabiliyor. Kullanıcı isteğiyle Ders atamaları ekranındaki yeni dönem/şube açma formu ve işlemi kaldırıldı. Bu nedenle yeni dönemde aktarılan dersi ilk kez açma yolu yok; bu kapsam yeniden ele alınana kadar kritik madde kısmi. Mevcut derslerin atama ve yetki kaldırma testleri geçti."
+        },
+        {
+          "id": "group11-3",
+          "title": "Optik/öğrenci verileri, sınav ve puanlama akışını tamamla. [Kritik]",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, klasik ve karma sınavlarda sınıf listesi, dosya, soru/puan ve not akışları mevcut; karma toplu yükleme ve tekrar onay denendi. Tam kabul sürüyor."
+        },
+        {
+          "id": "group11-4",
+          "title": "Soru yükleme, AI cevap ayrıştırma ve çıktı eşleştirmesini tamamla. [Kritik]",
+          "status": "done",
+          "test": "partial",
+          "note": "PDF/DOCX soru kâğıdı, Gemini ile soru/seçenek/cevap/puan ayrıştırması, elle düzeltme/onay ve manuel veya Gemini önerili çıktı eşleştirmesi mevcut. 12 soruluk karma örnek gerçek API ile okundu; tam tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group11-5",
+          "title": "Öğrenci, soru, çıktı ve dönem analizlerini tamamla. [Kritik]",
+          "status": "done",
+          "test": "partial",
+          "note": "Test, klasik ve karma biçimler aynı geçici ders/öğrenci/çıktı verisiyle sınandı: öğrenci sayısı, genel ortalama, puan dağılımı, soru ve şık istatistikleri ile çıktı başarısı geçti. Yalnız toplam notlu klasik öğrenci genel istatistiklere katılıyor; soru/çıktı paydasına katılmıyor. Dönem testi ağırlık, bütünleme, eksik not, koşullu başarı ve yalnız yayımlanan notları doğruladı. Rapor bölümleri canlı veride kontrol edildi. Tarayıcıda bütün biçimlerin ekran kabulü için oturum gerektiğinden test durumu kısmi kaldı."
+        },
+        {
+          "id": "group11-6",
+          "title": "AI destekli değerlendirme ve iyileştirme raporlarını tamamla. [Kritik]",
+          "status": "done",
+          "test": "passed",
+          "note": "Ölçülmüş soru ve öğrenme çıktısı başarı özetleri açık öğretmen onayıyla Gemini’ye kimliksiz gönderiliyor. AI yalnız somut iyileştirme adımı taslağı üretiyor; sistem hesaplı oran ve gerekçe değişmiyor. Model, kaynak analiz, kanıt ve öneriler saklanıyor; öğretmen kabul/düzenleme/kendi değerlendirmesiyle kararı kaydediyor. Yalnız onaylı kararlar ayrı PDF/Excel/Word iyileştirme raporuna giriyor. Gerçek Gemini çağrısı, yanıt doğrulaması ve rapor dışa aktarım testleri geçti."
+        },
+        {
+          "id": "group11-7",
+          "title": "Karşılaştırma, arşiv, entegrasyon ve ek raporları tamamla. [Yüksek]",
+          "status": "partial",
+          "test": "partial",
+          "note": "Dönem karşılaştırması, sabit geçmiş raporları, Bologna ders/öğretmen aktarımı, yerel hesap akışı ve bölüm/fakülte raporları mevcut. Dönem sonu ders raporuna ekranla aynı özet, harf dağılımı, anonim öğrenci sonuçları, dönem karşılaştırması ve sabit çıktı tanımı değişikliklerini içeren PDF/Excel/Word indirmeleri eklendi. Bologna akışı, arşiv değişmezliği, birim raporu kapsamı ve dönem raporunun üç gerçek dosya üretimi servis testlerinde geçti. Kurum kimlik/personel servisi için bağlantı bilgisi ve sözleşmesi sağlanmadığından canlı entegrasyon ve tarayıcıdan tüm raporların uçtan uca kabulü açık; madde teslim kapsamında kalıyor."
+        },
+        {
+          "id": "group11-8",
+          "title": "Öncelikleri geliştirme sırası olarak uygula; teslim kapsamından madde çıkarma.",
+          "status": "done",
+          "test": "passed",
+          "note": "Yönergedeki 6 kritik ve 1 yüksek aşama aynı sırayla görünür. Kaynak görev listesi ile durum kaydı bire bir denetleniyor; sonradan eklenen uygulama ve kabul kalemleri de kaynak listeye işlendi. 113 görevin tamamı kayıtlı; kısmi ve kabul bekleyen görevler teslim kapsamından düşmüyor. Otomatik kapsam/sıra denetimi geçti. Bu süreç maddesinin kapanması, açık uygulama ve kabul işlerinin tamamlandığı anlamına gelmez."
+        }
+      ]
+    },
+    {
+      "id": "group12",
+      "title": "Kabul testleri",
+      "tasks": [
+        {
+          "id": "group12-1",
+          "title": "Testlerde mümkün olduğunca gerçek öğrenci verisi yerine sentetik veri kullan.",
+          "status": "done",
+          "test": "pending",
+          "note": "Uygulama mevcut. Yeşil renk tam kabul testinin geçtiği anlamına gelmez."
+        },
+        {
+          "id": "group12-2",
+          "title": "Öğretmenin başkasının dersine, başkanın başka bölüme erişemediğini göster.",
+          "status": "done",
+          "test": "passed",
+          "note": "Gerçek öğretmen hesabıyla kendi dönem sonucu ve gerçek başkan hesabıyla kendi Bologna bölümü açıldı (HTTP 200). Aynı öğretmenin yetkisiz ders dönem sonucu/Excel indirmesi, test sınavı, klasik/karma çıktı analizi ve soru dosyası istendiğinde HTTP 404 döndü. Yabancı ders planına geçerli CSRF ile POST, hata bildirerek yönlendirildi; plan ve denetim kaydı değişmedi. Sistemde tek bölüm olduğundan aynı fakültede geçici ikinci bölüm oluşturuldu: başkanın bu bölüm için Bologna GET/POST isteği HTTP 403, bölüm raporu ve Excel isteği HTTP 404 döndü. Test bölümü sonunda kaldırıldı. Sunucu uç noktaları ayrı oturumlarla otomatik sınandı; tarayıcı kabulü ayrıca yapılmadı."
+        },
+        {
+          "id": "group12-3",
+          "title": "Yardımcı atama ve yetki kaldırma işlemlerini göster.",
+          "status": "done",
+          "test": "passed",
+          "note": "Öğretmen sayfasının kullandığı atama/kaldırma mantığı ortak işlem işlevine alındı. Gerçek açık ders ve aynı fakülteden etkin, atanmamış öğretmenle geçici işlemde atama sonrası account_course_access üzerinden yardımcı erişimi ve atama denetim kaydı doğrulandı. Yardımcının başka yardımcı ataması reddedildi. Sorumlu öğretmen yetkiyi kaldırınca ders erişimi kapandı; kaldırma denetim kaydında eski/yeni durum doğrulandı. Bütün test verisi ve denetim kaydı veritabanı işlemi geri alınarak temizlendi. Servis ve rol testleri geçti; tarayıcı kabulü ayrıca yapılmadı."
+        },
+        {
+          "id": "group12-4",
+          "title": "Bologna güncellemelerinin eski kayıtları bozmadığını göster.",
+          "status": "done",
+          "test": "passed",
+          "note": "Yayımlanmış, çıktı sürümü sabitlenmiş gerçek sınav üzerinde Bologna aktarımının kendi kayıt işleviyle yeni çıktı sürümü oluşturuldu. Bir çıktı tanımı değiştirildi, biri eklendi, biri kaldırıldı. Eski Bologna sürümü ve çıktı satırları, sınavın sabit sürüm kimliği/snapshot'ı ve soru–çıktı bağları aynı kaldı. Canlı analiz, SHA-256 ile doğrulanan arşiv raporu ve dönem çıktı tanımı önce/sonra aynıydı; yeni sürümün değişen/eklenen/kaldırılan tanımları ayrı algılandı. Bütün yeni sürüm ve denetim verisi veritabanı işlemi geri alınarak temizlendi. Servis kabul testi geçti; tarayıcı kabulü ayrıca yapılmadı."
+        },
+        {
+          "id": "group12-5",
+          "title": "Kitapçıkların doğru puanlandığını; boş, çift işaretli ve hatalı numaralı kayıtların yönetildiğini göster.",
+          "status": "partial",
+          "test": "partial",
+          "note": "Kitapçık, boş/çift işaret, iptal ve çoklu doğru puanlama için ayrı otomatik kontroller var. Yönergede istenen birleşik uçtan uca kabul gösterimi tamamlanmadı."
+        },
+        {
+          "id": "group12-6",
+          "title": "AI’nın yanlış ayrıştırdığı cevap anahtarının düzeltilebildiğini göster.",
+          "status": "partial",
+          "test": "partial",
+          "note": "Önizlemede öğretmen test cevabını, seçenekleri ve puanı düzelterek onaylayabilir. Yanlış/eksik model cevabı için servis kontrolü var; tarayıcıdan tam kabul gösterimi bekliyor."
+        },
+        {
+          "id": "group12-7",
+          "title": "Bir sorunun birden fazla öğrenme çıktısıyla ilişkilendirilebildiğini göster.",
+          "status": "done",
+          "test": "partial",
+          "note": "Manuel soru–çıktı payları ve bir birincil çıktı kuralı mevcut; çoklu ilişki doğrulaması var. Tam tarayıcı kabulü bekliyor."
+        },
+        {
+          "id": "group12-8",
+          "title": "Not düzeltmelerinin istatistiklere yansıdığını ve arşiv dönemlerin yeni ayarlardan etkilenmediğini göster.",
+          "status": "partial",
+          "test": "pending",
+          "note": "Gereksinimin bir bölümü mevcut; eksikleri tamamlanmalı."
+        },
+        {
+          "id": "group12-9",
+          "title": "AI önerilerinin gerçek sayısal analizlerle tutarlı olduğunu göster.",
+          "status": "done",
+          "test": "passed",
+          "note": "Her öneride yayımlanmış sonuçlardan gelen öğrenci sayısı, soru ortalaması/azami puan hesabı ve ölçülmüş öğrenme çıktısı oranları kanıt olarak gösteriliyor. AI yalnız eylem metni üretir; sayısal iddia içeren yanıt reddedilir. Kaydedilmiş AI taslağı oran, öğrenci sayısı, puan ve çıktı oranları güncel analizle uyuşmuyorsa gösterilmez. Gerçek yayımlanmış sınav verisiyle hesap, değişen kanıt reddi ve gerçek Gemini çağrısı testleri geçti."
+        },
+        {
+          "id": "group12-10",
+          "title": "İndirilen rapor değerlerinin ekrandakilerle aynı olduğunu göster.",
+          "status": "partial",
+          "test": "pending",
+          "note": "Gereksinimin bir bölümü mevcut; eksikleri tamamlanmalı."
+        },
+        {
+          "id": "group12-log-tests",
+          "title": "İşlem ve hata kayıtlarını hata senaryolarıyla doğrula; yetkisiz erişim, filtreleme, kayıt içeriği ve hassas verilerin gizliliğini kontrol et.",
+          "status": "partial",
+          "test": "pending",
+          "note": "Kayıt ekranlarının HTTP erişimi ve temel yetki kontrolleri denendi. Farklı teknik hata türleri ve uçtan uca kayıt içerikleri için tam kabul testi bekliyor."
+        }
+      ]
+    }
+  ],
+  "recent": [
+    {
+      "title": "Bologna dersini döneme bağlama",
+      "detail": "Yetkili bölümdeki ders açık dönem, sorumlu öğretmen ve şubeyle açılabiliyor; fakülte ve yarıyıl uyumu doğrulanıyor. Veritabanı işlemiyle erişim testi yapıldı, tarayıcı kabulü bekliyor."
+    },
+    {
+      "title": "Gemini ile soru kâğıdı ayrıştırma",
+      "detail": "PDF/DOCX kâğıttan soru, seçenek, cevap ve puan önerisi alınır; öğretmen düzeltip onayladıktan sonra test anahtarına veya klasik/karma soru dağılımına aktarılır."
+    },
+    {
+      "title": "Test, klasik ve karma sınav",
+      "detail": "Üç biçimde hazırlık, not girişi, öğrenme çıktısı eşleştirme, analiz ve doğrudan yayımlama akışı mevcut."
+    },
+    {
+      "title": "Sınıf listesi ve toplu not",
+      "detail": "Kayıtlı liste yeniden kullanılabiliyor; klasik ve karma soru puanları TXT/XLSX dosyasından önizlenip kaydedilebiliyor."
+    },
+    {
+      "title": "Çıktı eşleştirme",
+      "detail": "Öğretmen test, klasik ve karma soruları elle eşleştirebiliyor. Gemini önerisi ayrıca kullanılabiliyor; geçici servis hatalarında manuel yol açık."
+    },
+    {
+      "title": "Analiz ve dışa aktarma",
+      "detail": "Ortak analiz sayfası ve PDF/Excel/Word indirmeleri mevcut. Toplam notla girilen öğrencilerin genel analize katılması kalan somut hata."
+    }
+  ]
+}

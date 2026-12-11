@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS account_faculties(account_id BIGINT UNSIGNED NOT NULL,faculty_id BIGINT UNSIGNED NOT NULL,PRIMARY KEY(account_id,faculty_id),FOREIGN KEY(account_id) REFERENCES user_accounts(id),FOREIGN KEY(faculty_id) REFERENCES faculties(id));
+INSERT IGNORE INTO account_faculties VALUES (2,1);
+INSERT IGNORE INTO account_faculties SELECT a.id,1 FROM user_accounts a JOIN teachers t ON t.id=a.teacher_id WHERE t.source_url LIKE 'https://selcuk.edu.tr/birim/personel/5348%';
+CREATE OR REPLACE VIEW account_faculty_scope AS SELECT account_id,faculty_id FROM account_faculties UNION SELECT ds.account_id,d.faculty_id FROM account_department_scope ds JOIN departments d ON d.id=ds.department_id UNION SELECT a.id,d.faculty_id FROM user_accounts a JOIN enrollments en ON en.student_id=a.student_id JOIN course_offerings o ON o.id=en.offering_id JOIN course_departments cd ON cd.course_id=o.course_id JOIN departments d ON d.id=cd.department_id WHERE a.role='student';
+CREATE TABLE IF NOT EXISTS faculty_terms(faculty_id BIGINT UNSIGNED NOT NULL,term_id BIGINT UNSIGNED NOT NULL,status ENUM('open','closed','archived') NOT NULL,PRIMARY KEY(faculty_id,term_id),FOREIGN KEY(faculty_id) REFERENCES faculties(id),FOREIGN KEY(term_id) REFERENCES academic_terms(id));
+INSERT IGNORE INTO faculty_terms SELECT 1,term_id,status FROM term_management;
+CREATE OR REPLACE VIEW offering_term_status AS SELECT o.id offering_id,COALESCE(ft.status,tm.status) status FROM course_offerings o JOIN course_departments cd ON cd.course_id=o.course_id JOIN departments d ON d.id=cd.department_id JOIN term_management tm ON tm.term_id=o.term_id LEFT JOIN faculty_terms ft ON ft.term_id=o.term_id AND ft.faculty_id=d.faculty_id;
+ALTER TABLE dean_rules ADD COLUMN IF NOT EXISTS faculty_id BIGINT UNSIGNED NULL;
+UPDATE dean_rules SET faculty_id=1 WHERE faculty_id IS NULL;
+ALTER TABLE optical_template_versions ADD COLUMN IF NOT EXISTS faculty_id BIGINT UNSIGNED NULL;
+UPDATE optical_template_versions SET faculty_id=1 WHERE faculty_id IS NULL;
+ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS faculty_id BIGINT UNSIGNED NULL;
+UPDATE audit_log SET faculty_id=1 WHERE faculty_id IS NULL;
+ALTER TABLE application_errors ADD COLUMN IF NOT EXISTS faculty_id BIGINT UNSIGNED NULL;
+UPDATE application_errors SET faculty_id=1 WHERE faculty_id IS NULL;

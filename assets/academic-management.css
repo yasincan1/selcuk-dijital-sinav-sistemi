@@ -1,0 +1,64 @@
+.academic-heading h1{margin:0 0 8px;font-size:25px}.academic-heading p{margin:0;color:#84909e;font-size:13px}.academic-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#f0f2f5;border:1px solid #e5e9ef;border-radius:12px;margin:24px 0}.academic-tabs a{padding:12px 17px;border-radius:8px;color:#687484;font-size:13px;font-weight:600;transition:background .15s}.academic-tabs a:hover{background:#fff}.academic-tabs a.selected{background:#fff6cf;color:#756013;box-shadow:0 1px 4px #3036400a}.admin-grid.academic-content{display:block}.academic-content section{padding:28px;background:#fff}.academic-content section h2{font-size:20px;margin:0 0 22px}.academic-content section h2:not(:first-child){padding-top:26px;border-top:1px solid #edf0f4;margin-top:28px}.academic-content form{max-width:760px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}.academic-content form label{display:block;font-size:13px;line-height:1.6;margin:0}.academic-content form input,.academic-content form select{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;min-height:46px}.academic-content form label:last-of-type{grid-column:1/-1}.academic-content .save{justify-self:start;font-size:13px;margin:0;grid-column:1/-1}.academic-content .report{font-size:13px}@media(max-width:650px){.academic-tabs a{flex:1 1 40%;text-align:center;padding:11px 8px}.academic-content section{padding:18px}.academic-content form{grid-template-columns:1fr}}
+
+/* Flat green academic workspace. */
+.academic-management-page{background:#fff;color:#29372d;font-family:'Segoe UI',Arial,sans-serif}
+.academic-management-page h1,.academic-management-page h2{font-family:'Segoe UI',Arial,sans-serif;font-weight:600;color:#29372d;letter-spacing:-.4px}
+.academic-management-page .academic-tabs{display:flex;gap:0;flex-wrap:wrap;margin:0;padding:0;border:0;border-bottom:1px solid #e8dfc5;background:#f7f4e9;border-radius:0}
+.academic-management-page .academic-tabs a{margin:0;padding:17px 23px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#7d7150!important;font-size:13px;text-decoration:none}
+.academic-management-page .academic-tabs a:hover{background:#f6edce;color:#6b5307!important}
+.academic-management-page .academic-tabs a.selected{background:#fff0b3;color:#654e00!important;box-shadow:inset 0 -3px #edbd00;border-radius:0}
+.academic-management-page .admin-grid.academic-content{margin:0;padding:0;gap:0}
+.academic-management-page .admin-grid.academic-content section{border:0!important;border-radius:0!important;box-shadow:none;margin:0;padding:28px 24px;background:#fff}
+.academic-management-page .academic-content section h2{font-size:21px;margin:0 0 24px}
+.academic-management-page .academic-content form{max-width:900px;gap:20px 24px;margin-bottom:0}
+.academic-management-page .academic-content form label{font-size:13px;color:#80765d}
+.academic-management-page input,.academic-management-page select{color:#354532;border-color:#e4dfd2;border-radius:6px}
+.academic-management-page input:focus,.academic-management-page select:focus{outline:3px solid #fff3bd;border-color:#d6b23d}
+.academic-management-page .save{background:#f4c400;color:#fff;border-radius:6px;padding:12px 20px;font-size:13px;font-weight:600}
+.academic-management-page .save:hover{background:#dfb300}
+.academic-management-page .report-scroll{border-radius:0;box-shadow:none}
+.academic-management-page .report th{background:#faf5e5!important;color:#776326!important}
+.academic-management-page .report td a{color:#f4c400}
+.academic-management-page .report tbody tr:hover{background:#fffbee}
+@media(max-width:650px){.academic-management-page .academic-tabs a{flex:1 1 auto;padding:13px 14px}.academic-management-page .admin-grid.academic-content section{padding:24px 18px}}
+
+.academic-management-page .save{background:#f4c400;color:#302a16}.academic-management-page .save:hover{background:#e3b700}.academic-management-page .report td a{color:#806307}
+
+/* Square controls and a continuous form/list layout. */
+.academic-management-page button,.academic-management-page .save,.academic-management-page input,.academic-management-page select,.academic-management-page textarea,.academic-management-page .continue{border-radius:0!important;box-shadow:none}
+.academic-management-page .academic-content section{padding:26px 28px!important}
+.academic-management-page .academic-content section>form{max-width:100%;padding:0 0 28px;margin:0;border-bottom:1px solid #e8e3d6;grid-template-columns:minmax(180px,1fr) minmax(200px,2fr);gap:18px 22px}
+.academic-management-page .academic-content section>form label:last-of-type{grid-column:1/-1}
+.academic-management-page .academic-content form input,.academic-management-page .academic-content form select{min-height:43px;padding:10px 12px}
+.academic-management-page .department-list-heading{display:flex;align-items:center;justify-content:space-between;padding:26px 0 14px}
+.academic-management-page .department-list-heading h2{margin:0;font-size:19px}.department-list-heading>span{color:#8a806a;font-size:12px}
+.academic-management-page .department-table strong{font-weight:600;color:#403b2e}.academic-management-page .department-table td:last-child{width:260px}
+.department-remove summary{cursor:pointer;color:#9e493a;font-size:12px;font-weight:600;list-style:none;padding:7px 0}
+.academic-management-page .department-remove form{display:block;margin:10px 0;padding:14px;border-left:2px solid #d8b8ad;background:#fcf8f5}
+.department-remove form p{font-size:12px;color:#8a7167;margin:0 0 12px}.department-remove form label{margin:10px 0!important}
+.academic-management-page .department-remove .danger{background:#a74736;color:white;margin-top:12px}.academic-management-page .department-remove .danger:hover{background:#8e392a}
+@media(max-width:650px){.academic-management-page .academic-content section>form{grid-template-columns:1fr}.academic-management-page .academic-content section{padding:22px 18px!important}.academic-management-page .department-table td:last-child{width:auto}}
+
+.department-intro{border-bottom:1px solid #ece9e1;padding-bottom:20px;margin-bottom:24px}
+.academic-management-page .department-intro h2{margin:0 0 5px!important;font-size:22px}.department-intro p{margin:0;color:#918a79;font-size:13px}
+.academic-management-page .academic-content section>form.department-create{grid-template-columns:minmax(200px,1fr) minmax(260px,2fr);gap:22px 26px;padding-bottom:30px}
+.academic-management-page .department-create label{font-size:12px;font-weight:600;color:#625b49;letter-spacing:.1px}
+.academic-management-page .department-create input:not([type=hidden]),.academic-management-page .department-create select{background:#fcfbf8;border-color:#e4dfd2;min-height:48px;margin-top:9px;color:#39382f;font-size:14px}
+.academic-management-page .department-create input::placeholder{color:#aaa494;font-size:13px;font-weight:400}
+.faculty-fixed{min-height:48px;margin-top:9px;padding:12px 15px;background:#f5f2e8;display:flex;align-items:center;gap:11px;border-bottom:2px solid #e4bf3a;color:#665b38;font-size:13px}
+.faculty-fixed svg{width:20px;height:20px;fill:none;stroke:#9d8639;stroke-width:1.5;flex-shrink:0}
+.academic-management-page .department-create .department-reason{grid-column:1/-1}
+.academic-management-page .department-create .save{min-height:43px;padding:11px 23px;letter-spacing:.1px}
+@media(max-width:650px){.academic-management-page .academic-content section>form.department-create{grid-template-columns:1fr}}
+
+.department-remove summary{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0}.department-remove summary:hover{background:#fff0e9;color:#963c2e}.department-remove summary::-webkit-details-marker{display:none}
+
+.department-delete-trigger{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:#a44735;cursor:pointer}.department-delete-trigger:hover{background:#faeae4;color:#873325}
+.department-delete-dialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:26px;border:1px solid #e3ded2;background:#fff;color:#39392f;box-shadow:0 20px 70px #29231d26;border-radius:0}
+.department-delete-dialog::backdrop{background:#25231f66}
+.delete-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.department-delete-dialog .delete-dialog-heading h2{font-size:20px;margin:0}.delete-dialog-close{border:0;background:transparent;font-size:26px;color:#928677;padding:0 4px;line-height:1;cursor:pointer}
+.department-delete-dialog>p{color:#8b8071;font-size:13px;line-height:1.7;margin:18px 0 22px}.department-delete-dialog>p strong{color:#4b4235}
+.department-delete-dialog form label{font-size:12px;font-weight:600;color:#726553}.department-delete-dialog form input{margin-top:8px;width:100%;min-height:44px}.delete-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.delete-dialog-actions button{padding:11px 18px;font-size:12px;cursor:pointer}.delete-dialog-actions .save{margin:0;background:#a44735;color:#fff}.delete-dialog-actions .save:hover{background:#8c3828}.delete-dialog-cancel{background:#f7f5ef;color:#796c59;border:1px solid #e4ded0}
+
+.term-guide{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eee8da;border-bottom:1px solid #eee8da;margin:0 0 20px;background:#fffdf6}.term-guide p{margin:0;padding:16px 20px;color:#8b8067;font-size:12px;line-height:1.7}.term-guide p+p{border-left:1px solid #eee8da}.term-guide strong{display:block;color:#6e5d2b;font-size:13px;margin-bottom:3px}.term-status{display:inline-block;padding:3px 10px;font-size:12px;font-weight:600}.term-open{background:#eff5e9;color:#5f7547}.term-closed{background:#fff3c9;color:#8a6b17}.term-archived{background:#f0f0ed;color:#86867d}.term-manage{border:1px solid #e3d8b7;background:#fffcf0;color:#806720;padding:8px 13px;font-size:12px;cursor:pointer}.term-manage:hover{background:#fff1ba}.term-readonly{color:#969286;font-size:12px}.department-delete-dialog select{display:block;width:100%;margin-top:8px;min-height:44px;border-radius:0}.term-change-help{font-size:12px;line-height:1.6;color:#928168}.delete-dialog-actions .save:not(.danger){background:#f4c400;color:#302a16}@media(max-width:650px){.term-guide{grid-template-columns:1fr}.term-guide p+p{border-left:0;border-top:1px solid #eee8da}}
+

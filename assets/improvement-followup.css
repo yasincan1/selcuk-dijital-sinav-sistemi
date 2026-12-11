@@ -1,0 +1,28 @@
+body.teacher-screen{background:#f7f6f2;color:#273442}
+.improvement-workspace{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.improvement-top{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.improvement-top a{color:#806015;text-decoration:none}
+.improvement-title{border-bottom:1px solid #dedbd2;padding:28px 0 22px;margin-bottom:16px}
+.improvement-title h1{font-size:30px;margin:0 0 8px}
+.improvement-title p,.improvement-intro{color:#64717a;line-height:1.6;margin:0}
+.improvement-intro{margin-bottom:26px;max-width:900px}
+.improvement-section{background:#fff;border:1px solid #dedbd2;margin:22px 0;padding:22px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #ebe8df;margin-bottom:18px;padding-bottom:12px}
+.section-head h2{font-size:21px;margin:0}.section-head span{color:#7d858a;font-size:13px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.review-grid article,.action-card{border:1px solid #e4e2dc;background:#fff;padding:18px}
+.review-meta,.action-head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.review-meta span{font-size:12px;color:#47745c;background:#eaf4ed;padding:4px 8px;white-space:nowrap}
+.review-grid p{line-height:1.55;margin:12px 0}.review-grid small,.action-head small,.action-codes{color:#66747a}
+.review-grid form{border-top:1px solid #ebe8df;margin-top:14px;padding-top:14px}
+.improvement-workspace label{display:block;font-size:13px;font-weight:600;margin:10px 0;color:#354655}
+.improvement-workspace textarea,.improvement-workspace select,.improvement-workspace input{display:block;box-sizing:border-box;width:100%;border:1px solid #cbcfcf;background:#fff;color:#273442;padding:10px 12px;margin-top:7px;font:inherit}
+.improvement-workspace textarea{min-height:84px;resize:vertical}
+.improvement-workspace button{border:0;background:#eac000;color:#2b260b;padding:11px 15px;cursor:pointer;font:inherit;margin-top:4px}
+.improvement-workspace button:hover,.improvement-workspace button:focus-visible{background:#d3ae00}
+.action-card{margin:14px 0}.action-head h3{font-size:17px;line-height:1.45;margin:7px 0 0}.action-head>strong{white-space:nowrap;color:#385d4a}
+.action-codes{font-size:13px;margin:12px 0 0}
+.effect-list{display:grid;gap:8px;margin:16px 0}.effect-list>div{background:#f3f7f4;border-left:3px solid #51946f;padding:12px 14px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.effect-list p{width:100%;margin:0;line-height:1.5}
+.effect-form{margin-top:16px;border-top:1px solid #ebe8df;padding-top:14px}.effect-form h4{margin:0 0 10px;font-size:15px}.effect-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.effect-fields small{font-weight:400;color:#78848a}
+.improvement-message{padding:12px 14px;margin:14px 0}.improvement-message.success{background:#e9f4ec;color:#295d3d}.improvement-message.error{background:#fbe9e6;color:#9e372b}
+@media(max-width:700px){.improvement-workspace{padding:22px 14px}.effect-fields{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}.action-head{display:block}.action-head>strong{display:block;margin-top:10px}}

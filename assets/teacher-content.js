@@ -1,0 +1,21 @@
+const teacherContent=document.getElementById('teacher-content');
+if(teacherContent){let observer;
+ const prepare=()=>{
+  const doc=teacherContent.contentDocument;if(!doc)return;const url=new URL(teacherContent.contentWindow.location.href);if(url.origin!==location.origin)return;
+  if(!url.pathname.startsWith('/bmu/teacher/')&&!url.pathname.startsWith('/bmu/management/')){location.assign(url.href);return;}
+  const nested=doc.getElementById('teacher-content');if(nested){teacherContent.contentWindow.location.replace(nested.src);return;}
+  // Keep the outer address aligned with the visible exam screen on reload.
+  const examViews={'questions.php':'questions','grading.php':'grading','written-files.php':'written-files','exam-entry.php':'entry','outcomes.php':'outcomes','detailed.php':'detailed','analysis.php':'analysis','publish.php':'publish','history.php':'history','term-results.php':'results'};
+  const visibleView=url.pathname.startsWith('/bmu/teacher/')?examViews[url.pathname.split('/').pop()]:null;
+  if(visibleView){const outer=new URL(location.href);outer.search='';outer.searchParams.set('view',visibleView);for(const key of ['exam','analysis','student','step','count','course'])if(url.searchParams.has(key))outer.searchParams.set(key,url.searchParams.get(key));if(visibleView==='analysis'&&url.searchParams.has('id'))outer.searchParams.set('analysis',url.searchParams.get('id'));outer.hash=url.hash;history.replaceState(null,'',outer);}
+  observer?.disconnect();
+  if(url.pathname.endsWith('/reports.php')||url.pathname.endsWith('/progress.php')){
+   document.querySelectorAll('.dean-sidebar nav a').forEach(link=>{if(new URL(link.href).searchParams.get('view')==='reports')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+  }
+  const theme=doc.createElement('link');theme.rel='stylesheet';theme.href='../assets/management-theme.css?v=1';doc.head.appendChild(theme);
+  const style=doc.createElement('style');style.textContent=`html,body{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;background:#fff!important;overflow:hidden!important}body{display:flow-root!important}main{display:flow-root!important;box-sizing:border-box!important;min-width:0!important}.panel,.report-scroll,.filters,.report-filters,.admin-grid,.academic-content{min-width:0;max-width:100%;box-sizing:border-box}.report-scroll{overflow-x:auto}.panel{overflow-wrap:anywhere}body>header,body>footer,body>p:has(a[href*="outcomes.php"]),main>.page-title,main>nav,.layout>aside{display:none!important}main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}.layout{display:block!important}main>.panel,.layout>.panel{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}.exam-steps .current{color:#8e7518}.current .step-dot{background:#eac82a;border-color:#eac82a;box-shadow:0 0 0 4px #fff9df}.selection-summary,.key-progress{background:#fffdf5;border-color:#ede3b9;border-radius:10px}.key-progress strong,.paste-key summary,.selection-summary a,.report a{color:#88752c}.key-progress progress{accent-color:#c4a528}.answer-options input:checked+span{background:#d7b829;border-color:#d7b829;color:#352f16}.paste-key #apply-key{background:#f4c400;color:#292929;box-shadow:none}.panel input[type=file]::file-selector-button{background:#f4c400;color:#292929}.panel input[type=file]{border-color:#dfd6b5;background:#fffdf5}`;doc.head.appendChild(style);
+  const workspaceTheme=doc.createElement('link');workspaceTheme.rel='stylesheet';workspaceTheme.href='../assets/teacher-workspace.css?v=1';doc.head.append(workspaceTheme);
+  const main=doc.querySelector('main')||doc.body;let queued=false;const resize=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;const height=Math.max(440,Math.ceil(main.getBoundingClientRect().height),main.scrollHeight)+24;if(Math.abs(teacherContent.getBoundingClientRect().height-height)>1)teacherContent.style.height=height+'px';});};doc.fonts?.ready.then(resize);observer=new ResizeObserver(resize);observer.observe(main);resize();teacherContent.classList.add('ready');
+ };
+ teacherContent.addEventListener('load',prepare);if(teacherContent.contentDocument?.readyState==='complete')prepare();
+}

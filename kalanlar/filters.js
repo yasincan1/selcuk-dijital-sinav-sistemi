@@ -1,0 +1,4 @@
+const search=document.querySelector('#search'),group=document.querySelector('#group'),status=document.querySelector('#status'),tasks=[...document.querySelectorAll('.task')];
+const normalize=s=>s.toLocaleLowerCase('tr-TR');
+function filter(){let n=0;for(const task of tasks){const show=(!group.value||task.dataset.group===group.value)&&(!status.value||task.dataset.status===status.value)&&normalize(task.textContent).includes(normalize(search.value.trim()));task.hidden=!show;if(show)n++;}document.querySelector('#count').textContent=n+' iş gösteriliyor';}
+search.addEventListener('input',filter);group.addEventListener('change',filter);status.addEventListener('change',filter);document.querySelector('#reset').addEventListener('click',()=>{search.value='';group.value='';status.value='';filter();search.focus();});

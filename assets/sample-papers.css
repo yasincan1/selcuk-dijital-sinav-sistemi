@@ -1,0 +1,8 @@
+.sample-paper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sample-paper-grid article{background:#fff;border:1px solid #e5ddcc;padding:18px;display:flex;align-items:flex-start;flex-direction:column;gap:8px}
+.sample-paper-grid article>span{font-weight:700}
+.sample-paper-grid article small{color:#806d4d}
+.sample-paper-grid article strong{font-size:22px;color:#263e55}
+.sample-paper-grid article button{background:#fff8dd;border:1px solid #d8c889;color:#66501c;padding:10px 12px;cursor:pointer;font:inherit;font-size:13px}
+.sample-paper-grid article p{font-size:13px;color:#7d715c}
+@media(max-width:800px){.sample-paper-grid{grid-template-columns:1fr}}

@@ -1,0 +1,27 @@
+
+.exam-report{background:#f7f6f1;color:#302d24;font-family:"Segoe UI",Arial,sans-serif}
+.exam-report>header{background:white;border-bottom:1px solid #e5dec9;padding:18px 3%;display:flex;gap:24px}
+.exam-report main{max-width:1440px!important;width:94%!important;margin:28px auto!important;padding:0!important}
+.exam-report .panel{border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+.exam-report h1{font-size:28px;margin:0 0 22px;color:#29281f}
+.exam-report h2{font-size:19px;margin:30px 0 14px}
+.exam-report .continue{display:inline-flex!important;border:1px solid #dfd4b5!important;border-radius:0!important;padding:11px 16px!important;background:#fffdf4!important;color:#725400!important;font-weight:600;text-decoration:none}
+.exam-report .panel>p:has(>.continue){display:inline-block;margin:0 8px 14px 0}
+.exam-report .analysis-stats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px!important;background:#ded6bf;border:1px solid #ded6bf;margin:24px 0}
+.exam-report .analysis-stats>div{border:0!important;border-radius:0!important;background:#fffef8!important;padding:22px!important;box-shadow:none!important}
+.exam-report .analysis-stats small{display:block;color:#88764c;font-size:12px;font-weight:600}
+.exam-report .analysis-stats strong{display:block;font-size:25px;margin-top:10px;color:#3c3420}
+.exam-report .charts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.exam-report .charts>section{background:white;border:1px solid #e4dcc7;padding:24px;border-radius:0}
+.exam-report .charts h2{margin-top:0}
+.exam-report .bar{background:#edbe00!important;min-height:14px}
+.exam-report .bar-track{background:#f1eddf!important;border-radius:0!important}
+.exam-report .report-scroll{border:1px solid #e5deca;max-height:none!important}
+.exam-report table.report{background:white;width:100%;border-collapse:collapse}
+.exam-report table.report th{background:#faf4de!important;color:#70571a!important;padding:16px;text-align:left}
+.exam-report table.report td{padding:15px;border-bottom:1px solid #eee8d9}
+.exam-report .item-detail{background:white;border:1px solid #e5deca;border-radius:0;padding:15px;margin:0 0 8px}
+.exam-report .item-detail summary{font-weight:600;cursor:pointer;color:#735a1f}
+.exam-report .alert{background:#fffbed;border:1px solid #e9dfbf;border-radius:0;padding:16px;color:#78623b}
+.exam-report .method{color:#887c62;font-size:13px;line-height:1.7}
+@media(max-width:850px){.exam-report .analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-report .charts{grid-template-columns:1fr}}

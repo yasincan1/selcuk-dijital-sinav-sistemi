@@ -1,0 +1,1 @@
+(()=>{const form=document.querySelector('.roster-upload-form');if(!form)return;const file=form.querySelector('[type=file]');const excel=form.querySelector('.roster-excel-settings');function update(){excel.hidden=!!file.files.length&&!file.files[0].name.toLowerCase().endsWith('.xlsx');}file.addEventListener('change',update);update();})();

@@ -1,0 +1,349 @@
+{
+  "source": "Sinav_Basarisi_Analiz_Degerlendirme_Sistemi_Yonerge.docx",
+  "source_sha256": "585b27a4b4d45bc69f9f72c1c831060d7e30f7aee4d00f8773cda8b78593ed64",
+  "updated": "20 Kasım 2026",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Amaç ve kapsam",
+      "source": "Giriş ve Bölüm 1",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SINAV BAŞARISI ANALİZ VE DEĞERLENDİRME SİSTEMİ"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yazılım Geliştirme ve Sistem Gereksinimleri Yönergesi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu projede, fakülte düzeyinde kullanılacak, Bologna sistemiyle bütünleşik, yapay zekâ destekli ve denetlenebilir bir ölçme-değerlendirme platformu sıfırdan geliştirilecektir. Teknoloji seçimi serbesttir (örneğin ASP.NET Core, React, TypeScript, PostgreSQL, Docker)."
+        },
+        {
+          "type": "heading",
+          "text": "1. Sistemin Amacı ve Kapsamı"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sistem derslerin sınav sonuçlarını merkezi olarak yönetir, öğrenme çıktılarıyla ilişkilendirir, analiz eder ve raporlar. Temel işlevler:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Akademik dönem, bölüm, ders ve kullanıcı yetkilerinin merkezi yönetimi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bologna sisteminden ders ve öğrenme çıktılarının aktarılması"
+        },
+        {
+          "type": "paragraph",
+          "text": "Çoktan seçmeli, açık uçlu ve karma sınavların değerlendirilmesi; optik dosyaların öğrenci kayıtlarıyla eşleştirilmesi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yapay zekâ destekli soru–öğrenme çıktısı eşleştirmesi ve iyileştirme önerileri"
+        },
+        {
+          "type": "paragraph",
+          "text": "Öğrenci, soru, sınıf, ders ve öğrenme çıktısı bazlı analizler; kurumsal ve MÜDEK raporları"
+        },
+        {
+          "type": "paragraph",
+          "text": "Geçmiş dönemlerin arşivlenmesi ve karşılaştırılması"
+        }
+      ]
+    },
+    {
+      "id": "role0",
+      "title": "Dekanlık Yönetimi",
+      "source": "Bölüm 2 · Rol / Yapabilecekleri",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Akademik yıl ve güz/bahar dönemlerini açar, kapatır, arşivler. Bölümleri tanımlar, bölüm başkanı atar. Optik form şablonunu, harf notu aralıklarını ve varsayılan sınav ağırlıklarını belirler. Fakülte/bölüm raporlarını, işlem ve hata kayıtlarını izler."
+        }
+      ]
+    },
+    {
+      "id": "role1",
+      "title": "Bölüm Başkanlığı",
+      "source": "Bölüm 2 · Rol / Yapabilecekleri",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“Bologna’dan Dersleri Getir” ile dersleri ve öğrenme çıktılarını aktarır; kod, ad, yarıyıl, kredi/AKTS bilgilerini kontrol eder. Derslere bir veya birden fazla öğretim elemanı atar. Kurumsal kimlik servisi yoksa hesap ve şifre sıfırlamayı yönetir. Bölüm raporlarını ve değerlendirmelerin tamamlanmasını izler."
+        }
+      ]
+    },
+    {
+      "id": "role2",
+      "title": "Öğretim Elemanı",
+      "source": "Bölüm 2 · Rol / Yapabilecekleri",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kendi dersleri için sınav oluşturur; soru dosyası, optik dosya ve öğrenci listesi yükler. Cevap anahtarını elle girer veya yapay zekânın ayrıştırdığı anahtarı onaylar. Açık uçlu sorularda her öğrenciye soru soru puan girer; sonradan değiştirdiği bir not için değişikliğin nedenini yazar. Soru–çıktı eşleştirmelerini onaylar, analizleri inceler, rapor indirir; dersine yardımcı atar veya yetkisini kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "role3",
+      "title": "Yardımcı Öğretim Elemanı",
+      "source": "Bölüm 2 · Rol / Yapabilecekleri",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Öğretim elemanı rolünün alt rolüdür. Atandığı ders ve dönemde sorumlu öğretim elemanıyla aynı sınav, puanlama, eşleştirme ve raporlama işlemlerini yapar. Başka yardımcı atayamaz; bölüm ve fakülte ayarlarını değiştiremez."
+        }
+      ]
+    },
+    {
+      "id": "common",
+      "title": "Ortak yetki ve sürüm kuralları",
+      "source": "Bölüm 2 · Kurallar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kurallar: Her kullanıcı yalnızca yetkili olduğu ders ve bölümlere erişir. Merkezi kural değişiklikleri yürürlük tarihi ve dönem belirtilerek sürümlenir; kesinleşmiş geçmiş sonuçlar kendiliğinden değişmez. Bologna güncellemesinde eski ve yeni bilgiler karşılaştırılır, değişiklikler onayla uygulanır. Üniversitenin kimlik ve personel servisleri yoksa kullanıcı tanımlama, öğrenci listesi ve şifre sıfırlama işlemleri sistemin kendi arayüzlerinden yapılır; bu servislerin olmaması geliştirmeyi engellemez."
+        }
+      ]
+    },
+    {
+      "id": "section3",
+      "title": "Sınav Süreci",
+      "source": "Bölüm 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bir sınav altı adımda işlenir:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sınav oluşturma: Sınav türü (çoktan seçmeli, açık uçlu, karma) ve bileşeni (ara sınav, final, bütünleme, proje, ödev, uygulama, kısa sınav) seçilir; soru dosyası (PDF/Word), optik dosya (.txt) ve öğrenci listesi (.xlsx) yüklenir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cevap anahtarı: Elle girilir ya da yapay zekâ soru dosyasından soru numarası, metin, seçenek, cevap ve puanları ayrıştırır (görsel, denklem, kod ve tablolar mümkün olduğunca korunur). Okunamayan kısımlar uydurulmaz, kullanıcıya bildirilir; anahtar öğretim elemanı onaylamadan kesinleşmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Veri eşleştirme: Optik kayıtlar öğrenci numarası ve kitapçık türüne göre eşleştirilir; boş ve çift işaretler işlenir. Şüpheli eşleşmeler kullanıcı onayı olmadan birleştirilmez. Yeni optik form şablonları kod değişikliği gerektirmeden tanımlanabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Not düzenleme: Ham not soru puanlarından hesaplanır; iptal soru, birden fazla doğru şık, farklı kitapçık, proje ve bonus puan desteklenir. Her değişiklikte eski/yeni değer, kullanıcı, tarih ve gerekçe saklanır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Öğrenme çıktıları: Yapay zekâ soru–çıktı eşleştirmesini önerir, öğretim elemanı onaylar (Bölüm 4)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Analiz ve değerlendirme: İstatistikler, grafikler ve iyileştirme raporları üretilir (Bölüm 5)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sınav ağırlıkları (bütünlemenin finalin yerine geçmesi dâhil) dersin ve üniversitenin değerlendirme esaslarına göre ayarlanabilir olmalıdır."
+        }
+      ]
+    },
+    {
+      "id": "section4",
+      "title": "Yapay Zekâ Destekli Özellikler",
+      "source": "Bölüm 4",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Soru–çıktı eşleştirmesi: Yapay zekâ her soruyu Bologna’daki ders öğrenme çıktılarıyla eşleştirir; birincil/ikincil ilişki ve kısa gerekçe önerir (örneğin S3 → ÖÇ2 birincil, ÖÇ3 ikincil). Öğretim elemanı öneriyi kabul eder, düzenler veya siler. Bir soru birden fazla çıktıyı ölçüyorsa puan dağılımı açıkça tanımlanır ve genel başarıda çift sayım yapılmaz."
+        },
+        {
+          "type": "paragraph",
+          "text": "İyileştirme önerileri: Yapay zekâ başarı verilerine dayanarak öneri üretir (örneğin düşük başarılı konuya daha fazla süre ayırmak, örnek soru çözümünü artırmak, çok sayıda öğrencinin aynı yanlış şıkkı seçtiği sorunun ifadesini incelemek). Her öneri ilgili soru, oran ve çıktıyla gerekçelendirilir; öğretim elemanı öneriyi kabul eder, düzenler veya kendi değerlendirmesini yazar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Temel ilke: Yapay zekâ yalnızca öneride bulunur, hata yapabileceği kabul edilir; notları kendiliğinden değiştirmez ve nihai karar öğretim elemanına aittir. Kullanılan model ve sürümü kaydedilir; yapay zekâya gönderilen veriler kimliksizleştirilir, onaysız kişisel veri aktarılmaz."
+        }
+      ]
+    },
+    {
+      "id": "section5",
+      "title": "Analizler ve Raporlar",
+      "source": "Bölüm 5",
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Analiz",
+              "İçerik"
+            ],
+            [
+              "Sınıf geneli",
+              "Ortalama, medyan, standart sapma, en düşük/en yüksek puan, katılım, başarı dağılımı, geçme oranı, harf notu dağılımı"
+            ],
+            [
+              "Soru bazlı",
+              "Doğru/yanlış/boş oranları, şık tercihleri, açık uçlu puan dağılımı; yeterli veri varsa madde güçlük ve ayırt edicilik"
+            ],
+            [
+              "Öğrenme çıktısı",
+              "Ölçen soru sayısı, toplam puan, başarı oranı, ilişkili öğrenci sayısı; başarının hangi sorulardan nasıl hesaplandığı görülebilir. Başarı eşikleri ayarlanabilir; hiç ölçülmeyen çıktılar “Ölçülmedi / Yetersiz veri” olarak işaretlenir."
+            ],
+            [
+              "Öğrenci bazlı",
+              "Cevaplar, doğru yanıtlar, puanlar ve çıktı başarısı; yüksek/orta/düşük başarıyı temsil eden örnek kâğıtlar. Toplu raporlarda öğrenci kimlikleri gizlenir."
+            ],
+            [
+              "Dönem sonu",
+              "Dersin değerlendirme planına göre birleşik sonuçlar (tek final veya proje ağırlıklı dersler dâhil) ve önceki dönemlerle karşılaştırma; değişen çıktı tanımları belirtilir."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Raporlar: Sınav, öğrenci performansı, ders öğrenme çıktısı, dönem değerlendirme, iyileştirme, bölüm ve fakülte raporları PDF, Excel ve Word olarak indirilebilir. Rapor üst bilgisinde yıl, dönem, bölüm, ders, öğretim elemanı, sınav türü ve rapor tarihi bulunur; değerler ekrandakilerle aynı olmalıdır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sürekli iyileştirme ve soru bankası: Kararlaştırılan önlemler ve sonraki dönemlerdeki etkileri kaydedilir (MÜDEK); mimari ileride program çıktısı eşleştirmesine uygun olmalıdır. Tekrar kullanılan soruların geçmiş başarısı soru bankasında izlenir; erişim ve gizlilik kurallarına uyulur."
+        }
+      ]
+    },
+    {
+      "id": "section6",
+      "title": "Güvenlik ve Veri Bütünlüğü",
+      "source": "Bölüm 6",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ders ve bölüm bazında erişim kontrolü uygulanır; kurumsal kimlik doğrulama tercih edilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Şifreler açık metin tutulmaz; tahmin edilebilir varsayılan şifre kullanılmaz."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kritik işlemler, not değişiklikleri ve yardımcı atamaları denetim kaydına yazılır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bologna çıktıları, cevap anahtarları, optik şablonlar ve not kuralları sürümlenir; arşivdeki dönemler yeni ayarlardan etkilenmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "KVKK ve kurum bilgi güvenliği kurallarına uyulur; yedekleme, veri kurtarma ve işlem geri alma mekanizmaları bulunur."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sistem ilk olarak Teknoloji Fakültesi için kurulsa da çok fakülteli kullanıma uygun tasarlanır."
+        }
+      ]
+    },
+    {
+      "id": "section7",
+      "title": "Geliştirme Aşamaları",
+      "source": "Bölüm 7",
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Aşama",
+              "Geliştirilecek bileşen",
+              "Öncelik"
+            ],
+            [
+              "1",
+              "Roller, yardımcı yetkisi, dönem/bölüm yönetimi",
+              "Kritik"
+            ],
+            [
+              "2",
+              "Bologna aktarımı ve ders/öğretim elemanı eşleştirme",
+              "Kritik"
+            ],
+            [
+              "3",
+              "Optik ve öğrenci verileri, sınav ve puanlama",
+              "Kritik"
+            ],
+            [
+              "4",
+              "Soru yükleme, yapay zekâ ile cevap ayrıştırma, çıktı eşleştirme",
+              "Kritik"
+            ],
+            [
+              "5",
+              "Öğrenci, soru, çıktı ve dönem analizleri",
+              "Kritik"
+            ],
+            [
+              "6",
+              "Yapay zekâ destekli değerlendirme ve iyileştirme raporları",
+              "Kritik"
+            ],
+            [
+              "7",
+              "Karşılaştırma, arşiv, entegrasyon ve ek raporlar",
+              "Yüksek"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Öncelikler geliştirme sırasını gösterir; teslim kapsamını azaltmaz."
+        }
+      ]
+    },
+    {
+      "id": "section8",
+      "title": "Kabul Kriterleri",
+      "source": "Bölüm 8",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Teslimde aşağıdakiler gösterilmelidir (testlerde mümkün olduğunca gerçek öğrenci verisi yerine sentetik örnek veri kullanılır):"
+        },
+        {
+          "type": "paragraph",
+          "text": "Öğretim elemanı başkasının dersine, bölüm başkanı başka bölümlere erişemez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yardımcı öğretim elemanı atanabilir ve yetkisi kaldırılabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bologna değişiklikleri eski kayıtları bozmaz."
+        },
+        {
+          "type": "paragraph",
+          "text": "Farklı kitapçıklar doğru puanlanır; boş, çift işaretli ve hatalı numaralı optik kayıtlar yönetilebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yapay zekânın yanlış ayrıştırdığı cevap anahtarı düzeltilebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir soru birden fazla öğrenme çıktısıyla ilişkilendirilebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Not düzeltmeleri istatistiklere doğru yansır; arşivdeki dönemler yeni ayarlardan etkilenmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yapay zekâ önerileri gerçek sayısal analizlerle tutarlıdır."
+        },
+        {
+          "type": "paragraph",
+          "text": "İndirilen raporlardaki değerler ekrandakilerle aynıdır."
+        }
+      ]
+    }
+  ]
+}

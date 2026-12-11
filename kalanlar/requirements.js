@@ -1,0 +1,3 @@
+const field=document.querySelector('#requirement-search'),sections=[...document.querySelectorAll('.req-section')],links=[...document.querySelectorAll('.req-menu a')];
+field.addEventListener('input',()=>{const q=field.value.trim().toLocaleLowerCase('tr-TR');let count=0;for(const section of sections){const match=section.textContent.toLocaleLowerCase('tr-TR').includes(q);section.hidden=!match;const link=links.find(a=>a.hash==='#'+section.id);if(link)link.hidden=!match;if(match)count++;}document.querySelector('#no-match').hidden=count>0;});
+links.forEach(a=>a.addEventListener('click',()=>{links.forEach(l=>l.classList.toggle('active',l===a));}));

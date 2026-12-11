@@ -1,0 +1,19 @@
+# Local and private state
+.env
+.env.*
+!.env.example
+bmu-private/
+**/gemini-api-key.txt
+**/*backup*.sql
+**/*dump*.sql
+**/uploads/
+**/storage/
+data/*
+!data/index.php
+tmp/*
+!tmp/.htaccess
+*.log
+*.bak
+*.zip
+.DS_Store
+Thumbs.db

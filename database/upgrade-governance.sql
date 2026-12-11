@@ -1,0 +1,17 @@
+USE universite_sinav;
+CREATE TABLE IF NOT EXISTS faculties(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,name VARCHAR(190) NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS departments(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,faculty_id BIGINT UNSIGNED NOT NULL,name VARCHAR(190) NOT NULL, bologna_url VARCHAR(500),UNIQUE(faculty_id,name),FOREIGN KEY(faculty_id) REFERENCES faculties(id));
+CREATE TABLE IF NOT EXISTS department_chairs(account_id BIGINT UNSIGNED NOT NULL,department_id BIGINT UNSIGNED NOT NULL,PRIMARY KEY(account_id,department_id),FOREIGN KEY(account_id) REFERENCES user_accounts(id),FOREIGN KEY(department_id) REFERENCES departments(id));
+CREATE TABLE IF NOT EXISTS course_departments(course_id BIGINT UNSIGNED PRIMARY KEY,department_id BIGINT UNSIGNED NOT NULL,FOREIGN KEY(course_id) REFERENCES courses(id),FOREIGN KEY(department_id) REFERENCES departments(id));
+CREATE TABLE IF NOT EXISTS term_management(term_id BIGINT UNSIGNED PRIMARY KEY,status ENUM('open','closed','archived') NOT NULL DEFAULT 'open',FOREIGN KEY(term_id) REFERENCES academic_terms(id));
+CREATE TABLE IF NOT EXISTS course_staff(offering_id BIGINT UNSIGNED NOT NULL,account_id BIGINT UNSIGNED NOT NULL,staff_type ENUM('instructor','assistant') NOT NULL,assigned_by BIGINT UNSIGNED NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(offering_id,account_id),FOREIGN KEY(offering_id) REFERENCES course_offerings(id),FOREIGN KEY(account_id) REFERENCES user_accounts(id),FOREIGN KEY(assigned_by) REFERENCES user_accounts(id));
+CREATE TABLE IF NOT EXISTS audit_log(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,actor_id BIGINT UNSIGNED NULL,action VARCHAR(100) NOT NULL,entity_type VARCHAR(60) NOT NULL,entity_id BIGINT UNSIGNED NULL,before_json LONGTEXT NULL,after_json LONGTEXT NULL,reason VARCHAR(1000) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(actor_id) REFERENCES user_accounts(id));
+CREATE TABLE IF NOT EXISTS grading_rule_versions(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,department_id BIGINT UNSIGNED NOT NULL,term_id BIGINT UNSIGNED NOT NULL,effective_date DATE NOT NULL,midterm_weight DECIMAL(5,2) NOT NULL,final_weight DECIMAL(5,2) NOT NULL,pass_threshold DECIMAL(5,2) NOT NULL,outcome_threshold DECIMAL(5,2) NOT NULL,letters_json LONGTEXT NOT NULL,created_by BIGINT UNSIGNED NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(department_id) REFERENCES departments(id),FOREIGN KEY(term_id) REFERENCES academic_terms(id),FOREIGN KEY(created_by) REFERENCES user_accounts(id),CHECK(midterm_weight>=0 AND final_weight>=0 AND midterm_weight+final_weight=100));
+CREATE OR REPLACE VIEW account_course_access AS
+SELECT a.id account_id,o.id offering_id,'instructor' staff_type FROM user_accounts a JOIN course_offerings o ON o.teacher_id=a.teacher_id WHERE a.role='teacher'
+UNION
+SELECT s.account_id,s.offering_id,s.staff_type FROM course_staff s;
+INSERT IGNORE INTO faculties(id,name) VALUES(1,'Teknoloji Fakültesi');
+INSERT IGNORE INTO departments(id,faculty_id,name,bologna_url) VALUES(1,1,'Bilgisayar Mühendisliği','https://bologna.selcuk.edu.tr/tr/dersler/teknoloji-bilgisayar_muhendisligi-bilgisayar_muhendisligi-lisans');
+INSERT IGNORE INTO course_departments(course_id,department_id) SELECT id,1 FROM courses;
+INSERT IGNORE INTO term_management(term_id,status) SELECT t.id,IF(EXISTS(SELECT 1 FROM course_offerings o WHERE o.term_id=t.id AND o.status='active'),'open','archived') FROM academic_terms t;

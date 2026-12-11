@@ -1,0 +1,6 @@
+Dompdf 3.1.6, resmi paket: https://github.com/dompdf/dompdf/releases/tag/v3.1.6
+Bağımlılıklar ve lisanslar dompdf klasöründedir.
+
+Gemini'ye PDF gönderiminden önce yazar/XMP meta verisi temizlenir.
+Bu işlem için Python pypdf 7.1.0 gerekir: python -m pip install pypdf==7.1.0
+Gerekirse BMU_PYTHON ortam değişkenini Python çalıştırılabilir dosyasına ayarla.

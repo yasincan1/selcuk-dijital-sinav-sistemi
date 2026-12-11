@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/export-data.php';
+$format=$_GET['format']??'';if(!in_array($format,['excel','pdf','word'],true)){http_response_code(400);exit('Geçersiz rapor biçimi.');}
+require_once dirname(__DIR__).'/teacher/excel-writer.php';
+if($format==='excel'){
+ foreach($sheets as &$sheet){if(!in_array($sheet['name'],['Ders Kapsam','Ders Başarı'],true))continue;
+  $header=$sheet['header'];$sheet['rows'][$header-1]=array_merge(['Fakülte','Bölüm','Ders kodu','Ders adı','Şube'],array_slice($sheet['rows'][$header-1],1));
+  foreach($offerings as $index=>$offering)$sheet['rows'][$header+$index]=array_merge([$offering['faculty'],$offering['department'],$offering['code'],$offering['name'],$offering['section']],array_slice($sheet['rows'][$header+$index],1));
+  $sheet['widths']=array_merge([25,30,14,40,18],array_fill(0,count($sheet['rows'][$header-1])-5,15));
+ }unset($sheet);$bytes=excelWorkbook($sheets);$mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';$ext='xlsx';}
+elseif($format==='word'){require_once dirname(__DIR__).'/teacher/word-writer.php';$bytes=wordReport($meta,$sheets,$termTitle,true);$mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document';$ext='docx';}
+else{
+ require_once dirname(__DIR__).'/vendor/dompdf/autoload.inc.php';
+ $html='<html lang="tr"><head><link rel="icon" type="image/png" href="/bmu/assets/selcuk-logo.png?v=1"><meta charset="UTF-8"><style>@page{margin:16mm 13mm 17mm}body{font-family:DejaVu Sans;font-size:9px;color:#263747}h1{font-size:21px}h2{font-size:16px}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0}th,td{border:1px solid #d9e2e9;padding:7px;vertical-align:top;word-wrap:break-word}th{background:#287daf;color:white}tr:nth-child(even){background:#f2f6fa}thead{display:table-header-group}tr{page-break-inside:avoid}.section{page-break-before:always}.first{page-break-before:auto}p{line-height:1.5}</style></head><body><h1>Bölüm ve Fakülte Başarı Raporu</h1><table>';
+ foreach(array_slice($meta,1) as $r)$html.='<tr><td>'.mh($r[0]).'</td><td>'.mh($r[1]).'</td></tr>';$html.='</table><p>Yalnız onaylı sonuçlar; sayım birimi öğrenci–ders kaydıdır. Eksik notlar başarı hesabına katılmaz. Öğrenci kimlikleri bu toplu raporda yer almaz.</p>';
+ foreach($sheets as $i=>$sheet){$headers=$sheet['rows'][$sheet['header']-1];$rows=array_slice($sheet['rows'],$sheet['header']);if($i===0){$paired=[];for($j=0;$j<count($rows);$j+=2)$paired[]=array_merge($rows[$j],$rows[$j+1]??['','']);$rows=$paired;$headers=['Gösterge','Değer','Gösterge','Değer'];$sheet['weights']=[30,20,30,20];}$html.='<div class="section '.($i===0?'first':'').'"><h2>'.mh($sheet['name']).'</h2><p>'.mh($termTitle).'</p><table><thead><tr>';foreach($headers as $j=>$head)$html.='<th style="width:'.(100*$sheet['weights'][$j]/array_sum($sheet['weights'])).'%">'.mh($head).'</th>';$html.='</tr></thead><tbody>';foreach($rows as $row){$html.='<tr>';foreach($row as $v)$html.='<td>'.mh($v===null?'Yetersiz veri':(is_float($v)?number_format($v,2,',',''):$v)).'</td>';$html.='</tr>';}if(!$rows)$html.='<tr><td colspan="'.count($headers).'">Bu kapsamda kayıt yok.</td></tr>';$html.='</tbody></table></div>';}
+ $html.='</body></html>';$options=new Dompdf\Options();$options->set('isRemoteEnabled',false);$options->set('isPhpEnabled',false);$options->set('isJavascriptEnabled',false);$options->setChroot(dirname(__DIR__).'/vendor/dompdf');$pdf=new Dompdf\Dompdf($options);$pdf->setPaper('A4','landscape');$pdf->loadHtml($html,'UTF-8');$pdf->render();$font=$pdf->getFontMetrics()->getFont('DejaVu Sans','normal');$pdf->getCanvas()->page_text(40,570,'BMU | '.$date,$font,7);$pdf->getCanvas()->page_text(720,570,'Sayfa {PAGE_NUM}/{PAGE_COUNT}',$font,7);$bytes=$pdf->output();$mime='application/pdf';$ext='pdf';
+}
+header('Content-Type: '.$mime);header('Content-Disposition: attachment; filename="bmu-yonetim-donem-'.$term.'.'.$ext.'"');header('Cache-Control: private, no-store');header('X-Content-Type-Options: nosniff');header('Content-Length: '.strlen($bytes));echo $bytes;exit;

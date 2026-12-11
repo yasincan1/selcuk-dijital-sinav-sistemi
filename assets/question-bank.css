@@ -1,0 +1,48 @@
+.bank-screen{background:#fff;color:#302c24;font-family:"Segoe UI",Arial,sans-serif}
+.bank-main{max-width:1280px;margin:0 auto;padding:26px 30px 56px}
+.bank-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:1px solid #e8e0cf}
+.bank-heading h1{margin:0 0 5px;font-size:27px;font-weight:600;letter-spacing:-.4px}
+.bank-heading p{margin:0;color:#8b7b63;font-size:14px}
+.bank-heading a{color:#8b6819;text-decoration:none;white-space:nowrap;padding:8px 0}
+.bank-heading a:hover{text-decoration:underline}
+.bank-course{display:flex;align-items:center;gap:16px;margin:20px 0 22px}
+.bank-course label{font-size:13px;font-weight:600;color:#766447;white-space:nowrap}
+.bank-course select{width:min(100%,600px);min-width:0}
+.bank-screen select,.bank-screen input,.bank-screen textarea{box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #ddd5c6;border-radius:0;background:#fff;color:#302c24;font:inherit}
+.bank-screen textarea{min-height:92px;resize:vertical}
+.bank-screen :is(select,input,textarea):focus{outline:2px solid #f1c736;outline-offset:1px}
+.bank-screen button{border:0;border-radius:0;background:#f2c500;color:#2f270c;padding:11px 19px;cursor:pointer;font:inherit;font-weight:600}
+.bank-screen button:hover{background:#dfb800}
+.bank-message{padding:12px 16px;background:#eef6ef;border-left:3px solid #398c5a;margin:12px 0}
+.bank-error{background:#fff0ed;border-color:#d4513c}
+.bank-actions{display:grid;grid-template-columns:minmax(0,1fr);max-width:1050px;gap:10px;margin:0 0 24px}
+.bank-actions details{align-self:start;border:1px solid #e4dccd;background:#fff}
+.bank-actions details[open]{border-color:#d9c793}
+.bank-actions summary{display:flex;align-items:center;gap:11px;min-height:52px;box-sizing:border-box;padding:12px 17px;cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+.bank-actions summary::-webkit-details-marker{display:none}
+.bank-actions summary::before{content:"";display:block;box-sizing:border-box;width:22px;height:22px;flex:none;border:1px solid #d7cba8;background:linear-gradient(#8b6d25,#8b6d25) center/10px 2px no-repeat,linear-gradient(#8b6d25,#8b6d25) center/2px 10px no-repeat}
+.bank-actions details[open] summary::before{background:linear-gradient(#8b6d25,#8b6d25) center/10px 2px no-repeat}
+.bank-actions details[open] summary{border-bottom:1px solid #eee8dc;background:#fffdf5}
+.bank-actions form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;padding:18px}
+.bank-actions label{display:grid;gap:7px;min-width:0;color:#766447;font-size:13px}
+.bank-actions label:has(textarea),.bank-actions form p{grid-column:1/-1}
+.bank-actions form p{font-size:13px;color:#806e4f;margin:0;line-height:1.5}
+.bank-actions button{justify-self:start;grid-column:1/-1}
+.bank-empty{max-width:1050px;padding:20px 22px;border:1px dashed #d9d1c1;color:#716b60;background:#fffdf8}
+.bank-list{display:grid;gap:16px}
+.bank-item{border:1px solid #e2d9ca;background:#fff}
+.bank-item-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px 8px}
+.bank-item-head small{color:#876c2c;font-size:11px;font-weight:700;letter-spacing:.04em}
+.bank-item-head h2{margin:5px 0 0;font-size:19px}
+.bank-item-head strong{font-size:22px;color:#3e6f76;white-space:nowrap}
+.bank-body{margin:0 20px 10px;line-height:1.5}
+.bank-summary{margin:0 20px 15px;color:#82745c;font-size:13px}
+.bank-history{overflow-x:auto}
+.bank-history table{width:100%;border-collapse:collapse}
+.bank-history th,.bank-history td{text-align:left;padding:11px 15px;border-top:1px solid #eee9df}
+.bank-history th{background:#faf7ef;color:#6b5b3c;font-size:12px}
+.bank-rate{position:relative;min-width:110px;padding-bottom:7px}
+.bank-rate span{font-weight:700}
+.bank-rate i{position:absolute;left:0;bottom:0;height:3px;background:#628bab}
+.bank-rate:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:#e7e4db;z-index:-1}
+@media(max-width:700px){.bank-main{padding:20px 16px 40px}.bank-heading h1{font-size:24px}.bank-course{align-items:stretch;flex-direction:column;gap:8px}.bank-course select{width:100%}.bank-actions form{grid-template-columns:1fr}.bank-actions label:has(textarea),.bank-actions form p,.bank-actions button{grid-column:auto}.bank-item-head{align-items:flex-start}.bank-history th,.bank-history td{padding:10px;white-space:nowrap}}
