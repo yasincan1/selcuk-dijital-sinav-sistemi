@@ -169,12 +169,13 @@ Gemini kullanacaksan `GEMINI_API_KEY` ortam değişkenini yalnız sunucuda tanı
 
 ## Belgeler
 
-- [Dekanlık kullanım kılavuzu — PDF](docs/dekanlik-kullanim-kilavuzu.pdf)
-- [Dekanlık kullanım kılavuzu — Word](docs/dekanlik-kullanim-kilavuzu.docx)
-- [Dekanlık kullanım kılavuzu — Markdown](docs/dekanlik-kullanim-kilavuzu.md)
-- [Öğretmen kullanım kılavuzu — PDF](docs/ogretmen-kullanim-kilavuzu.pdf)
-- [Öğretmen kullanım kılavuzu — Word](docs/ogretmen-kullanim-kilavuzu.docx)
-- [Öğretmen kullanım kılavuzu — Markdown](docs/ogretmen-kullanim-kilavuzu.md)
+### Dekanlık kullanım kılavuzu
+
+[PDF](docs/dekanlik-kullanim-kilavuzu.pdf) · [Word](docs/dekanlik-kullanim-kilavuzu.docx) · [Markdown](docs/dekanlik-kullanim-kilavuzu.md)
+
+### Öğretmen kullanım kılavuzu
+
+[PDF](docs/ogretmen-kullanim-kilavuzu.pdf) · [Word](docs/ogretmen-kullanim-kilavuzu.docx) · [Markdown](docs/ogretmen-kullanim-kilavuzu.md)
 
 ---
 
