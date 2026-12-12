@@ -5,7 +5,7 @@ require_once __DIR__.'/term-results-data.php';
 require_once __DIR__.'/term-outcome-diff.php';
 
 $db=database();
-if(testQuery($db,'SELECT 1 FROM department_chairs WHERE account_id=? LIMIT 1',[(int)$_SESSION['account_id']])->get_result()->num_rows){http_response_code(403);exit('Dönem sonu karşılaştırması yalnız öğretmen hesabına açıktır.');}
+$chairOwnOnly=testQuery($db,'SELECT 1 FROM department_chairs WHERE account_id=? LIMIT 1',[(int)$_SESSION['account_id']])->get_result()->num_rows>0;
 $db->begin_transaction(MYSQLI_TRANS_START_READ_ONLY|MYSQLI_TRANS_START_WITH_CONSISTENT_SNAPSHOT);
 $offerings=testQuery($db,"SELECT o.id,o.course_id,o.section,o.status,ots.status term_status,c.code,c.name,t.academic_year,t.semester,t.id term_id,
     teacher.name teacher_name,
@@ -14,7 +14,8 @@ $offerings=testQuery($db,"SELECT o.id,o.course_id,o.section,o.status,ots.status 
     FROM course_offerings o JOIN courses c ON c.id=o.course_id JOIN teachers teacher ON teacher.id=o.teacher_id
     JOIN academic_terms t ON t.id=o.term_id JOIN offering_term_status ots ON ots.offering_id=o.id
     WHERE EXISTS(SELECT 1 FROM account_course_access ac WHERE ac.offering_id=o.id AND ac.account_id=?)
-    ORDER BY t.academic_year DESC,FIELD(t.semester,'summer','spring','fall'),c.code,o.section",[$_SESSION['account_id']])->get_result()->fetch_all(MYSQLI_ASSOC);
+    AND (?=0 OR o.teacher_id=(SELECT teacher_id FROM user_accounts WHERE id=?))
+    ORDER BY t.academic_year DESC,FIELD(t.semester,'summer','spring','fall'),c.code,o.section",[$_SESSION['account_id'],(int)$chairOwnOnly,$_SESSION['account_id']])->get_result()->fetch_all(MYSQLI_ASSOC);
 $selectedId=(int)($_GET['course']??($offerings[0]['id']??0));$selected=null;
 foreach($offerings as $o)if((int)$o['id']===$selectedId)$selected=$o;
 if(!$selected&&$selectedId){$db->rollback();http_response_code(404);exit('Ders bulunamadı veya erişim yetkin yok.');}
