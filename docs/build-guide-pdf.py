@@ -43,9 +43,9 @@ def footer(canvas, doc):
 def main(source):
     source = Path(source).resolve()
     target = source.with_suffix(".pdf")
-    body = ParagraphStyle("body", fontName="ArialTR", fontSize=9.3, leading=13, spaceAfter=5, alignment=TA_LEFT)
-    title = ParagraphStyle("title", parent=body, fontName="ArialTR-Bold", fontSize=18, leading=22, spaceAfter=12, keepWithNext=True)
-    heading = ParagraphStyle("heading", parent=body, fontName="ArialTR-Bold", fontSize=12, leading=16, spaceBefore=13, spaceAfter=5, keepWithNext=True)
+    body = ParagraphStyle("body", fontName="ArialTR", fontSize=9, leading=12, spaceAfter=4, alignment=TA_LEFT)
+    title = ParagraphStyle("title", parent=body, fontName="ArialTR-Bold", fontSize=18, leading=22, spaceAfter=10, keepWithNext=True)
+    heading = ParagraphStyle("heading", parent=body, fontName="ArialTR-Bold", fontSize=12, leading=15, spaceBefore=10, spaceAfter=4, keepWithNext=True)
     cell = ParagraphStyle("cell", parent=body, fontSize=9, leading=12, spaceAfter=0)
     story = []
     logo = source.parent.parent / "assets" / "selcuk-logo.png"
@@ -88,9 +88,10 @@ def main(source):
         else:
             story.append(Paragraph(marked(line), body))
         i += 1
+    title_text = next((line[2:].strip() for line in lines if line.startswith("# ")), source.stem)
     doc = SimpleDocTemplate(str(target), pagesize=A4, leftMargin=48, rightMargin=48,
                             topMargin=45, bottomMargin=48,
-                            title="Dekanlık Kullanım Kılavuzu")
+                            title=title_text)
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     print(target)
 

@@ -20,3 +20,8 @@
 #grade-approval-dialog{position:fixed;inset:0;margin:auto;width:min(1040px,calc(100vw - 48px));height:min(760px,calc(100dvh - 60px));padding:0;border:1px solid #dfd6bf;border-radius:0;background:#fff;box-sizing:border-box}#grade-approval-dialog::backdrop{background:#28251c88}.approval-dialog-heading{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 20px;border-bottom:1px solid #e6ddc8;background:#fcf9ec;font:600 15px "Segoe UI",Arial}.approval-dialog-heading button{font-size:25px;border:0;background:none;color:#8f7a47;cursor:pointer}#grade-approval-frame{display:block;width:100%;height:calc(100% - 55px);border:0}
 
 .dashboard-direct-publish{margin:0!important;padding:0!important;display:inline-flex;max-width:none!important}.dashboard-direct-publish button{margin:0!important;border-radius:0!important;background:#f4c700!important;color:#44380d!important;font-weight:600}.dashboard-direct-publish button:disabled{opacity:.5;cursor:not-allowed}
+
+.dashboard-return{margin:0 0 16px}
+.dashboard-return a{display:inline-flex;align-items:center;min-height:34px;padding:5px 0;color:#806521;font-size:13px;text-decoration:none}
+.dashboard-return a:hover{text-decoration:underline}
+@media print{.dashboard-return{display:none}}

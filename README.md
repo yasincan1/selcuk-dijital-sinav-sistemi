@@ -19,6 +19,7 @@
 
 - [Proje ne yapıyor?](#proje-ne-yapıyor)
 - [Uçtan uca iş akışı](#uçtan-uca-iş-akışı)
+- [Sınav biçimlerine göre adımlar](#sınav-biçimlerine-göre-adımlar)
 - [Roller ve yetkiler](#roller-ve-yetkiler)
 - [Modüller](#modüller)
 - [Teknik yapı](#teknik-yapı)
@@ -36,11 +37,11 @@ Dijital Sınav Sistemi; ders, sınav, öğrenci listesi, not ve öğrenme çıkt
 
 ```mermaid
 flowchart LR
-    A[Rol ile giriş] --> B[Ders ve sınav seçimi]
+    A[Rol ile giriş] --> B[Kendi dersini oluştur veya ders seç]
     B --> C[Test / klasik / karma yapı]
     C --> D[Öğrenci listesi ve soru bilgileri]
     D --> E[Optik sonuç veya not girişi]
-    E --> F[Soru–çıktı eşleştirme]
+    E --> F[API önerisi veya elle çıktı matrisi]
     F --> G[Analiz ve raporlar]
     G --> H[Not onayı ve yayınlama]
     H --> I[Dönem sonu ve geçmiş karşılaştırması]
@@ -48,13 +49,29 @@ flowchart LR
 
 Sınav türüne göre orta adımlar değişir: testte optik okuyucu sonuçları ve cevap anahtarı; açık uçluda soru bazlı veya toplam puan; karma sınavda test cevaplarıyla klasik soru puanları birlikte kullanılır. Öğrenci listesi aynı ders ve dönem için kayıtlıysa sonraki sınavda yeniden kullanılabilir.
 
+## Sınav biçimlerine göre adımlar
+
+**Ortak başlangıç:** Öğretmen, yetkili olduğu dersi açar veya ders kodu, adı, bölüm ve dönemle kendi dersini oluşturur. Vize, Final, Bütünleme ya da dönem değerlendirme bileşenini seçer. Yeni sınavda biçim ve soru sayısı bir kez belirlenir.
+
+| Adım | Çoktan seçmeli | Açık uçlu | Karma |
+| --- | --- | --- | --- |
+| Dosyalar | Optik TXT ve kayıtlı/yeni sınıf listesi | Kayıtlı/yeni sınıf listesi | Kayıtlı/yeni sınıf listesi |
+| Sorular | Kitapçıklar ve cevap anahtarı | Her sorunun azami puanı | Soru türü, azami puan ve test sorusu için doğru şık |
+| Öğrenciler | Optik numarasını sınıf listesiyle eşleştirme | Öğrenci satırında soru puanı veya toplam not; TXT/XLSX toplu aktarım | Test cevabı ve klasik soru puanı; TXT/XLSX toplu aktarım |
+| Çıktılar | API önerisi veya elle matris | API önerisi veya elle matris | API önerisi veya elle matris |
+| Sonuç | Analiz, not onayı ve yayınlama | Analiz, not onayı ve yayınlama | Analiz, not onayı ve yayınlama |
+
+Sınav kâğıdı öğrenme çıktısı adımında PDF/DOCX olarak yüklenebilir. Açık uçlu ve karma soru dağılımında kâğıttaki soru metni yeniden yazılmaz. API ile eşleştirmede öneriler öğretmenin incelemesi için matriste gösterilir; öğretmen bağlantıları değiştirip onaylar. Elle eşleştirmede bir soru birden fazla çıktıya bağlanabilir.
+
+Yayınlama öncesinde analizde genel göstergeler, öğrenci performansı, soru ve çıktı başarısı görülebilir. Yüksek, orta ve düşük başarı örnekleri kayıtlı cevapların özetidir; fiziksel cevap kâğıdı görüntüsü değildir. Geçmiş sınavlarda analiz ve kayıtlı sınav kâğıdı arşivi, dönem sonu ekranında yayınlanan notların ağırlıklı sonucu ve dönem karşılaştırması bulunur.
+
 ## Roller ve yetkiler
 
 | Rol | Başlıca görevleri |
 | --- | --- |
 | **Dekanlık** | Bölümler, bölüm başkanları ve akademik dönemler; not kuralları; optik şablonlar; işlem ve hata kayıtları. |
 | **Bölüm başkanı** | Yetkili olduğu bölümde akademik yönetim, ders atamaları, Bologna ders ve çıktı bilgileri, kullanıcı yönetimi ve bölüm raporları. |
-| **Öğretim elemanı** | Kendi ders ve sınavları, öğrenci listeleri, notlar, öğrenme çıktısı eşleştirmeleri, analizler ve dönem sonu sonuçları. |
+| **Öğretim elemanı** | Kendi dersini oluşturma; yetkili olduğu ders ve sınavlar, öğrenci listeleri, notlar, öğrenme çıktısı eşleştirmeleri, analizler ve dönem sonu sonuçları. |
 | **Yardımcı öğretim elemanı** | Yalnız kendisine verilen ders ve işlem yetkileri kapsamında öğretmene destek. |
 
 Ekranlar rol ve ders kapsamına göre açılır. Bölüm başkanı başka bölümün, öğretmen de yetkili olmadığı dersin verilerine erişmemelidir. Yetki kontrolleri arayüzün yanı sıra sunucu tarafında uygulanır.
@@ -67,19 +84,19 @@ Ekranlar rol ve ders kapsamına göre açılır. Bölüm başkanı başka bölü
 - **Açık uçlu:** Soru ve azami puanları tanımlama; öğrenciye soru soru puan veya yalnız toplam not girme; uygun dosyadan toplu not içe aktarma.
 - **Karma:** Test cevapları ile klasik soru puanlarını aynı sınavda değerlendirme.
 - **Not iş akışı:** Önizleme, düzeltme, onaylama ve yayınlama. Yayınlanmış sonuçlar dönem sonu hesaplarında kullanılır.
-- **Soru bankası:** Tekrar kullanılan soruları geçmiş sınav sorularına bağlayıp yayımlanmış başarı geçmişini izleme.
 
 ### Öğrenme çıktıları ve yapay zekâ
 
 - Bologna ders bilgileri ve öğrenme çıktıları sürümlenerek saklanır; yeni sürümler önceki sınavların bağlandığı sürümü değiştirmez.
-- Sorular ders öğrenme çıktılarıyla **elle** eşleştirilebilir. Uygun akışlarda Gemini soru ayrıştırma veya eşleştirme önerileri sunabilir; öğretmen öneriyi inceler ve düzenler.
-- Başarı verilerinden soru ve çıktı düzeyinde iyileştirme önerileri hazırlanır. Öğretmen değerlendirmesini kaydedebilir; Gemini ile farklı taslak istemek isteğe bağlıdır.
+- Test, açık uçlu ve karma akışlarında **API ile eşleştir** ve **Elle eşleştir** seçenekleri bulunur. Her iki yol soru–çıktı matrisiyle ilerler; AI önerileri öğretmen onayı olmadan kesinleşmez.
+- Başarı verilerinden soru ve çıktı düzeyinde, sayısal kanıtı gösterilen iyileştirme önerileri hazırlanır. Öğretmen önerileri tek tek veya topluca kabul edebilir ve değerlendirmesini kaydedebilir.
 - AI özelliği için sunucu anahtarı ve ilgili ekranda açık aktarım onayı gerekir. AI hizmeti kullanılamadığında elle yürütülen temel akışlar devam eder.
 
 ### Analiz ve raporlama
 
 - Sınıfın ortalama, medyan, dağılım ve başarı göstergeleri.
 - Öğrenci performansı, soru başarısı ve öğrenme çıktısı sonuçları.
+- Kayıtlı cevaplara dayalı yüksek, orta ve düşük başarı örnekleri.
 - Ders planındaki ağırlıklara göre dönem sonu hesapları ve geçmiş dönem karşılaştırması.
 - Yetki kapsamına göre bölüm ve fakülte raporları; uygun ekranlarda yazdırma, Excel ve PDF çıktıları.
 - İşlem ve hata kayıtlarıyla değişikliklerin izlenmesi.
@@ -155,6 +172,9 @@ Gemini kullanacaksan `GEMINI_API_KEY` ortam değişkenini yalnız sunucuda tanı
 - [Dekanlık kullanım kılavuzu — PDF](docs/dekanlik-kullanim-kilavuzu.pdf)
 - [Dekanlık kullanım kılavuzu — Word](docs/dekanlik-kullanim-kilavuzu.docx)
 - [Dekanlık kullanım kılavuzu — Markdown](docs/dekanlik-kullanim-kilavuzu.md)
+- [Öğretmen kullanım kılavuzu — PDF](docs/ogretmen-kullanim-kilavuzu.pdf)
+- [Öğretmen kullanım kılavuzu — Word](docs/ogretmen-kullanim-kilavuzu.docx)
+- [Öğretmen kullanım kılavuzu — Markdown](docs/ogretmen-kullanim-kilavuzu.md)
 
 ---
 

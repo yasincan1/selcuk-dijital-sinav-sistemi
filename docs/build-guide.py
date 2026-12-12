@@ -69,7 +69,10 @@ def main(source):
         if line.startswith("# "):
             inline(doc.add_paragraph(style="Title"), line[2:])
         elif line.startswith("## "):
-            inline(doc.add_paragraph(style="Heading 1"), line[3:])
+            paragraph = doc.add_paragraph(style="Heading 1")
+            if source.stem == "ogretmen-kullanim-kilavuzu" and line.startswith("## 6. "):
+                paragraph.paragraph_format.page_break_before = True
+            inline(paragraph, line[3:])
         elif line.startswith("### "):
             inline(doc.add_paragraph(style="Heading 2"), line[4:])
         elif line.startswith("| "):
@@ -93,7 +96,10 @@ def main(source):
                             run.bold = True
             i -= 1
         elif re.match(r"^\d+\. ", line):
-            inline(doc.add_paragraph(style="List Number"), re.sub(r"^\d+\. ", "", line))
+            paragraph = doc.add_paragraph()
+            paragraph.paragraph_format.left_indent = Inches(0.25)
+            paragraph.paragraph_format.first_line_indent = Inches(-0.2)
+            inline(paragraph, line)
         elif line.startswith("- "):
             inline(doc.add_paragraph(style="List Bullet"), line[2:])
         else:

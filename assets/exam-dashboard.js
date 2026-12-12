@@ -27,3 +27,27 @@ document.getElementById('dashboard-student').addEventListener('change',event=>{
   });
   area.append(grid);
 });
+
+const sampleDetail=document.getElementById('sample-paper-detail');
+document.querySelectorAll('[data-sample-index]').forEach(button=>button.addEventListener('click',()=>{
+  const wasOpen=button.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('[data-sample-index]').forEach(item=>{
+    item.setAttribute('aria-expanded','false');
+    item.textContent='Cevap kâğıdını incele';
+  });
+  if(wasOpen){sampleDetail.hidden=true;sampleDetail.replaceChildren();return;}
+  const studentSelect=document.getElementById('dashboard-student');
+  studentSelect.value=button.dataset.sampleIndex;
+  studentSelect.dispatchEvent(new Event('change'));
+  const heading=document.createElement('div');
+  heading.className='sample-paper-detail-header';
+  const label=document.createElement('strong');
+  label.textContent=button.closest('article').querySelector('span').textContent+' · örnek cevaplar';
+  heading.append(label);
+  const answers=document.getElementById('dashboard-student-detail').cloneNode(true);
+  answers.removeAttribute('id');
+  sampleDetail.replaceChildren(heading,answers);
+  sampleDetail.hidden=false;
+  button.setAttribute('aria-expanded','true');
+  button.textContent='Cevap kâğıdını gizle';
+}));

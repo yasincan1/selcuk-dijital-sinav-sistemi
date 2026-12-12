@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/document-service.php';require_once dirname(__DIR__).'/config/gemini.php';
 require_once __DIR__.'/ai-privacy.php';
+require_once __DIR__.'/manual-outcome-matrix.php';
 function entryAiAvailable():bool{return is_file(documentStorage().'/ai-adapter.php')&&geminiReady();}
 function entryAiValidate(array $proposal,int $count,array $outcomes):array{
  $ids=array_fill_keys(array_map('intval',array_column($outcomes,'id')),true);$seen=[];$clean=[];
@@ -14,7 +15,7 @@ function entryAiValidate(array $proposal,int $count,array $outcomes):array{
   // Existing pending proposals used a single outcome; keep them approvable.
   $links=$q['relations']??null;
   if($links===null&&isset($q['outcome_id'],$q['reason']))$links=[['outcome_id'=>$q['outcome_id'],'relation_type'=>'primary','share_percent'=>100,'reason'=>$q['reason']]];
-  if(!is_array($links)||!array_is_list($links)||count($links)<1||count($links)>min(5,count($ids)))throw new DomainException('Soru '.$number.' için çıktı ilişkileri geçersiz.');
+  if(!is_array($links)||!array_is_list($links)||count($links)<1||count($links)>count($ids))throw new DomainException('Soru '.$number.' için çıktı ilişkileri geçersiz.');
   $relations=[];$linked=[];$sum=0;$primary=0;
   foreach($links as $link){
    if(!is_array($link)||!is_string($link['relation_type']??null)||!is_string($link['reason']??null))throw new DomainException('Soru '.$number.' için ilişki alanları geçersiz.');
@@ -37,6 +38,36 @@ function entryAiLinks(array $questions):array{
   'basis'=>$relation['share_percent']*100,'type'=>$relation['relation_type'],
  ];
  return $rows;
+}
+/** Apply the teacher's matrix choices while preserving unchanged AI percentages and reasons. */
+function entryAiMatrixReview(array $proposal,array $selection,int $count,array $outcomes):array{
+ $matrix=manualOutcomeMatrixLinks($selection,$outcomes,$count);
+ $chosen=[];foreach($matrix as $link)$chosen[$link['question']][]=$link;
+ if(!isset($proposal['questions'])||!is_array($proposal['questions'])||count($proposal['questions'])!==$count)throw new DomainException('API önerileri eksik.');
+ $questions=[];$seen=[];
+ foreach($proposal['questions'] as $question){
+  $number=(int)($question['number']??0);
+  if($number<1||$number>$count||isset($seen[$number])||!is_string($question['text']??null)||trim($question['text'])==='')throw new DomainException('API soru önerisi geçersiz.');
+  $seen[$number]=true;$original=$question['relations']??[];
+  if(!$original&&isset($question['outcome_id'],$question['reason']))$original=[['outcome_id'=>$question['outcome_id'],'relation_type'=>'primary','share_percent'=>100,'reason'=>$question['reason']]];
+  if($original){$verified=entryAiValidate(['questions'=>[['number'=>1,'text'=>$question['text'],'relations'=>$original]]],1,$outcomes);$original=$verified[0]['relations'];}
+  $originalIds=array_map(static fn(array $relation):int=>(int)$relation['outcome_id'],$original);
+  $selectedIds=array_map(static fn(array $link):int=>$link['outcome'],$chosen[$number]);
+  sort($originalIds);sort($selectedIds);
+  if($originalIds===$selectedIds){$status=($question['review_status']??'')==='edited'?'edited':'accepted';$relations=$original;}
+  else{
+   $status='edited';$relations=[];
+   $base=intdiv(100,count($chosen[$number]));$remainder=100%count($chosen[$number]);
+   foreach($chosen[$number] as $position=>$link)$relations[]=[
+    'outcome_id'=>$link['outcome'],'relation_type'=>$link['type'],
+    'share_percent'=>$base+($position<$remainder?1:0),'reason'=>'Öğretmen matriste düzenledi.',
+   ];
+  }
+  $questions[]=['number'=>$number,'text'=>$question['text'],'relations'=>$relations,'review_status'=>$status];
+ }
+ usort($questions,static fn(array $a,array $b):int=>$a['number']<=>$b['number']);
+ $proposal['questions']=$questions;
+ return $proposal;
 }
 /** Review actions change only a proposal draft; they never publish outcome links. */
 function entryAiReviewDecision(array $proposal,int $count,array $outcomes,int $number,string $decision,array $posted=[]):array{
