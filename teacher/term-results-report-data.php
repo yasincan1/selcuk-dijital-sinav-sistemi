@@ -20,7 +20,8 @@ $selectedId=(int)($_GET['course']??($offerings[0]['id']??0));$selected=null;
 foreach($offerings as $o)if((int)$o['id']===$selectedId)$selected=$o;
 if(!$selected&&$selectedId){$db->rollback();http_response_code(404);exit('Ders bulunamadı veya erişim yetkin yok.');}
 $rows=$selected?combinedRows($db,$selectedId):[];$summary=combinedSummary($rows);$comparison=[];
-$planWeights=$selected?componentWeights(offeringRules($db,$selectedId)):[];
+$planRules=$selected?offeringRules($db,$selectedId):[];
+$planWeights=$selected?componentWeights($planRules):[];
 $planEditable=$selected&&$selected['status']==='active'&&$selected['term_status']==='open'&&!testQuery($db,"SELECT offering_id FROM offering_rule_snapshots WHERE offering_id=? UNION ALL SELECT offering_id FROM exam_results WHERE offering_id=? AND status='approved' LIMIT 1",[$selectedId,$selectedId])->get_result()->num_rows;
 if($selected)foreach($offerings as $o)if((int)$o['course_id']===(int)$selected['course_id']){$o['summary']=(int)$o['id']===$selectedId?$summary:combinedSummary(combinedRows($db,(int)$o['id']));$comparison[]=$o;}
 $outcomeSnapshots=[];$outcomeDifferences=[];

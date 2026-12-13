@@ -68,3 +68,4 @@
 .improvement-own .improvement-saved{max-width:800px;line-height:1.6}
 @media(max-width:850px){.improvement-list{grid-template-columns:1fr}}
 @media(max-width:600px){.improvement-toolbar{align-items:stretch;flex-direction:column}.improvement-toolbar button{width:100%}.improvement-list{padding:0 14px}.improvement-own{margin:18px 14px}}
+.improvement-overview-ai{padding:14px 18px;margin:18px 0;background:#f7f9fb;border:1px solid #dfe6ec}.improvement-overview-ai form{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.improvement-overview-ai label{display:flex;align-items:center;gap:9px;line-height:1.4}.improvement-overview-ai input{width:auto}.improvement-overview-ai button{padding:10px 14px;background:#fff8df;border:1px solid #dbc477;color:#654c15;cursor:pointer}.improvement-overview-ai p{margin:10px 0 0}

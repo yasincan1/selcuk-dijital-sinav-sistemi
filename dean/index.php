@@ -10,8 +10,8 @@ $views=[
  'management'=>['title'=>'Akademik yönetim','url'=>'../management/'],
  'settings'=>['title'=>'Not kuralları','url'=>'../management/settings.php?tab=rules'],
  'optical'=>['title'=>'Optik şablonlar','url'=>'../management/settings.php?tab=optical'],
- 'audit'=>['title'=>'İşlem kayıtları','url'=>'../management/settings.php?tab=audit'],
- 'errors'=>['title'=>'Hata kayıtları','url'=>'../management/settings.php?tab=errors'],
+ 'audit'=>['title'=>'İşlem kayıtları','url'=>'../management/logs.php?type=audit'],
+ 'errors'=>['title'=>'Hata kayıtları','url'=>'../management/logs.php?type=errors'],
  'teachers'=>['title'=>'Akademik personel','url'=>'../management/teachers.php'],
 ];
 $view=is_string($_GET['view']??null)?$_GET['view']:'';

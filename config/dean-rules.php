@@ -11,7 +11,7 @@ function offeringRules(mysqli $db,int $id,bool $freeze=false):array{
  $s=$db->prepare('SELECT rules_json FROM offering_rule_snapshots WHERE offering_id=?');$s->bind_param('i',$id);$s->execute();$row=$s->get_result()->fetch_assoc();if($row)return json_decode($row['rules_json'],true,512,JSON_THROW_ON_ERROR);
  $row=activeRuleVersion($db,$id);$rules=json_decode($row['rules_json'],true,512,JSON_THROW_ON_ERROR);
  $plan=$db->prepare('SELECT weights_json FROM offering_assessment_plans WHERE offering_id=?');$plan->bind_param('i',$id);$plan->execute();$specific=$plan->get_result()->fetch_assoc();
- if($specific)$rules=array_replace($rules,componentWeights(json_decode($specific['weights_json'],true,512,JSON_THROW_ON_ERROR)));
+ if($specific){$planRules=json_decode($specific['weights_json'],true,512,JSON_THROW_ON_ERROR);$rules=array_replace($rules,componentWeights($planRules));foreach(['primary','groups'] as $meta)if(isset($planRules[$meta]))$rules[$meta]=$planRules[$meta];}
  if($freeze){$json=json_encode($rules);$s=$db->prepare('INSERT IGNORE INTO offering_rule_snapshots(offering_id,rules_json,rule_version_id,term_id,effective_at) VALUES (?,?,?,?,?)');$s->bind_param('isiis',$id,$json,$row['id'],$row['term_id'],$row['effective_at']);$s->execute();return offeringRules($db,$id);}
  return $rules;
 }

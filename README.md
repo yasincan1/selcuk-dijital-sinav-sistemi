@@ -84,6 +84,7 @@ Ekranlar rol ve ders kapsamına göre açılır. Bölüm başkanı başka bölü
 - **Açık uçlu:** Soru ve azami puanları tanımlama; öğrenciye soru soru puan veya yalnız toplam not girme; uygun dosyadan toplu not içe aktarma.
 - **Karma:** Test cevapları ile klasik soru puanlarını aynı sınavda değerlendirme.
 - **Not iş akışı:** Önizleme, düzeltme, onaylama ve yayınlama. Yayınlanmış sonuçlar dönem sonu hesaplarında kullanılır.
+- **Optik anahtar:** Şablonda isteğe bağlı anahtar satırı tanımlanır. Dosyadan okunan anahtar öğretmen önizlemesinde onaylanır; eksik veya çelişen anahtar puanlamayı durdurur.
 
 ### Öğrenme çıktıları ve yapay zekâ
 
@@ -97,9 +98,13 @@ Ekranlar rol ve ders kapsamına göre açılır. Bölüm başkanı başka bölü
 - Sınıfın ortalama, medyan, dağılım ve başarı göstergeleri.
 - Öğrenci performansı, soru başarısı ve öğrenme çıktısı sonuçları.
 - Kayıtlı cevaplara dayalı yüksek, orta ve düşük başarı örnekleri.
-- Ders planındaki ağırlıklara göre dönem sonu hesapları ve geçmiş dönem karşılaştırması.
+- Kayıtlı örneklerin sayısını seçme ve seçilen soru cevaplarını CSV olarak indirme.
+- Vize/final ana grupları ve sınav, proje, ödev, uygulama, quiz grup içi ağırlıklarıyla dönem sonu hesabı. Her grubun toplamı %100'dür; yayımlanmış sonuçlar kendi kural sürümünü korur.
+- Öğretmenin genel değerlendirme metni; isteğe bağlı, kimliksiz toplu verilerden AI taslağı. AI erişilemezse metin elle yazılır.
+- Öğretmenin raporu bölüm başkanlığına sürümlü gönderimi ve revizyon isteği. Taslak başkanlıkta görünmez.
 - Yetki kapsamına göre bölüm ve fakülte raporları; uygun ekranlarda yazdırma, Excel ve PDF çıktıları.
 - İşlem ve hata kayıtlarıyla değişikliklerin izlenmesi.
+- Rol ve bölüm/ders kapsamına göre filtrelenmiş işlem kayıtları ve CSV dışa aktarma.
 
 > **Ölçüm ayrımı:** Yalnız toplam not girilen açık uçlu kayıtlar genel toplam istatistiklerine katılabilir. Soru puanı olmayan kayıtlar soru ve çıktı başarısı için veri oluşturmaz.
 
@@ -176,6 +181,16 @@ Gemini kullanacaksan `GEMINI_API_KEY` ortam değişkenini yalnız sunucuda tanı
 ### Öğretmen kullanım kılavuzu
 
 [PDF](docs/ogretmen-kullanim-kilavuzu.pdf) · [Word](docs/ogretmen-kullanim-kilavuzu.docx) · [Markdown](docs/ogretmen-kullanim-kilavuzu.md)
+
+### Bölüm başkanı kullanım kılavuzu
+
+[PDF](docs/bolum-baskani-kullanim-kilavuzu.pdf) · [Word](docs/bolum-baskani-kullanim-kilavuzu.docx) · [Markdown](docs/bolum-baskani-kullanim-kilavuzu.md)
+
+### Yardımcı öğretim elemanı kullanım kılavuzu
+
+[PDF](docs/yardimci-ogretmen-kullanim-kilavuzu.pdf) · [Word](docs/yardimci-ogretmen-kullanim-kilavuzu.docx) · [Markdown](docs/yardimci-ogretmen-kullanim-kilavuzu.md)
+
+Kılavuzlarda gerçek uygulama ekran görüntüleri kullanılır; şifre ve öğrenci verisi yer almaz.
 
 ---
 

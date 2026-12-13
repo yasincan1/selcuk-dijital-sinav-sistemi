@@ -11,7 +11,7 @@ function localReset(int $dept,int $id,string $hash,string $reason):void{
  $scope=array_map('intval',array_column(mq($db,'SELECT department_id FROM account_department_scope WHERE account_id=?',[$id])->get_result()->fetch_all(MYSQLI_ASSOC),'department_id'));
  if(!in_array($dept,$scope,true))throw new DomainException('Hesap bu bölüme ait değil.');
  foreach($scope as $d)if(!mayDepartment($d))throw new DomainException('Bu hesap başka bölümlerde de yetkili; şifre bu bölümden sıfırlanamaz.');
- mq($db,'UPDATE user_accounts SET password_hash=? WHERE id=?',[$hash,$id]);auditEvent($db,'reset_password','account',$id,['hash_fingerprint'=>hash('sha256',(string)$a['password_hash'])],['hash_fingerprint'=>hash('sha256',$hash)],$reason);
+ mq($db,'UPDATE user_accounts SET password_hash=?,must_change_password=1 WHERE id=?',[$hash,$id]);auditEvent($db,'reset_password','account',$id,['hash_fingerprint'=>hash('sha256',(string)$a['password_hash'])],['hash_fingerprint'=>hash('sha256',$hash),'must_change_password'=>1],$reason);
 }
 function localOffering(int $dept,int $id,bool $write=false):array{
  global $db;localDepartment($dept);$o=mq($db,'SELECT o.*,c.name,c.code,t.academic_year,t.semester,tm.status term_status FROM course_offerings o JOIN courses c ON c.id=o.course_id JOIN course_departments cd ON cd.course_id=c.id JOIN academic_terms t ON t.id=o.term_id JOIN offering_term_status tm ON tm.offering_id=o.id WHERE o.id=? AND cd.department_id=?'.($write?' FOR UPDATE':''),[$id,$dept])->get_result()->fetch_assoc();

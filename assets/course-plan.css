@@ -5,3 +5,4 @@
 .course-plan-fields label,.course-plan-fields>div{font-size:13px}
 .course-plan-fields input{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #dcd4c4;background:#fff;margin-top:6px;font:inherit}
 @media(max-width:700px){.course-plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.course-plan-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.course-plan-groups fieldset{border:1px solid #e4d8b9;background:#fff;padding:16px;min-width:0}.course-plan-groups legend{font-weight:700;color:#4a3b20}.course-plan-groups .course-plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.group-main{display:block;max-width:180px}.course-plan-legacy{padding:12px;border-left:3px solid #d6a500;background:#fff8e5}@media(max-width:800px){.course-plan-groups{grid-template-columns:1fr}}

@@ -11,3 +11,4 @@
 .sample-paper-detail-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .sample-paper-detail-header strong{font-size:14px}
 .sample-paper-detail .student-question-grid{margin-top:12px}
+.sample-paper-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:0 18px}.sample-paper-head form{display:flex;gap:8px;align-items:end}.sample-paper-head select{display:block;padding:8px;min-width:85px}.sample-paper-head button,.sample-export{padding:9px 12px;background:#fff8dd;border:1px solid #d8c889;color:#66501c;cursor:pointer}.sample-paper-grid ol{padding-left:20px;margin:8px 0 0;width:100%}.sample-paper-grid li{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.sample-paper-grid li strong{font-size:16px}.sample-export{display:inline-block;margin:12px 18px;text-decoration:none}@media(max-width:700px){.sample-paper-head{display:block}.sample-paper-head form{margin:12px 0}}

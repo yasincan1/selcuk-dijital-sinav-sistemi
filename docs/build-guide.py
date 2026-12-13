@@ -68,6 +68,18 @@ def main(source):
             continue
         if line.startswith("# "):
             inline(doc.add_paragraph(style="Title"), line[2:])
+        elif re.match(r"^!\[[^]]+\]\([^)]+\)$", line):
+            caption, relative = re.match(r"^!\[([^]]+)\]\(([^)]+)\)$", line).groups()
+            picture = (source.parent / relative).resolve()
+            if not picture.is_file():
+                raise FileNotFoundError(picture)
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.keep_with_next = True
+            p.add_run().add_picture(str(picture), width=Inches(6.5))
+            caption_p = doc.add_paragraph(caption)
+            caption_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            caption_p.paragraph_format.space_after = Pt(10)
         elif line.startswith("## "):
             paragraph = doc.add_paragraph(style="Heading 1")
             if source.stem == "ogretmen-kullanim-kilavuzu" and line.startswith("## 6. "):

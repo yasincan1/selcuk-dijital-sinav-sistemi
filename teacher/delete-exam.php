@@ -11,6 +11,7 @@ try{
 $db->begin_transaction();$exam=documentExam($db,$id,(int)$_SESSION['account_id'],true);documentWritable($exam);
 foreach(['assessment_history_snapshots','exam_results','import_batches'] as $table){if(testQuery($db,"SELECT 1 FROM $table WHERE exam_id=? LIMIT 1",[$id])->get_result()->num_rows)throw new DomainException('Sonuç veya aktarım kaydı bulunan sınav silinemez.');}
 if(testQuery($db,'SELECT 1 FROM published_result_totals p JOIN test_analyses a ON a.id=p.source_analysis_id WHERE a.exam_id=? LIMIT 1',[$id])->get_result()->num_rows)throw new DomainException('Yayımlanmış sonuçlar silinemez.');
+if(testQuery($db,'SELECT 1 FROM exam_report_submissions WHERE exam_id=? LIMIT 1',[$id])->get_result()->num_rows)throw new DomainException('Bölüm başkanlığına gönderilmiş raporu bulunan sınav silinemez.');
 $before=['exam'=>$exam,'workflow'=>testQuery($db,'SELECT * FROM exam_entry_workflows WHERE exam_id=?',[$id])->get_result()->fetch_assoc()];
 testQuery($db,'DELETE FROM exam_entry_workflows WHERE exam_id=?',[$id]);
 testQuery($db,'DELETE FROM written_entry_workflows WHERE exam_id=?',[$id]);

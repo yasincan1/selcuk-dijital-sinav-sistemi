@@ -25,3 +25,21 @@ if (($_SESSION['role'] ?? null) === 'student' || !empty($_SESSION['student_id'])
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
+if (!empty($_SESSION['account_id']) && in_array($_SESSION['role'] ?? '', ['teacher', 'dean'], true)
+    && !in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? '')), ['change-password.php', 'logout.php'], true)) {
+    require_once __DIR__.'/database.php';
+    try {
+        $authDb = database();
+        $check = $authDb->prepare('SELECT must_change_password FROM user_accounts WHERE id=?');
+        $accountId = (int)$_SESSION['account_id'];
+        $check->bind_param('i', $accountId);
+        $check->execute();
+        $account = $check->get_result()->fetch_assoc();
+        if (!$account) { $_SESSION = []; session_regenerate_id(true); header('Location: /bmu/'); exit; }
+        if ((int)$account['must_change_password'] === 1) { header('Location: /bmu/change-password.php'); exit; }
+    } catch (mysqli_sql_exception $exception) {
+        appErrorLog($exception->getMessage());
+        http_response_code(503);
+        exit('Hesap doğrulama hizmetine ulaşılamıyor.');
+    }
+}

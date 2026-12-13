@@ -24,6 +24,20 @@ try{
  if($_SERVER['REQUEST_METHOD']==='POST'){
   if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf']))throw new DomainException('Geçersiz istek. Sayfayı yenile.');
   if($exam['offering_status']!=='active'||$exam['term_status']!=='open')throw new DomainException('Kapalı/arşivlenmiş dönemde dosya yüklenemez.');
+  if(($_POST['action']??'')==='key_preview'){
+   $file=testUpload('key_file');$templateId=(int)($_POST['optical_template']??0);
+   if(!$templateId)throw new DomainException('Anahtar satırı için optik şablon seç.');
+   $template=activeOpticalTemplate($db,(int)$exam['offering_id'],$templateId);
+   $preview=opticalKeyRows($file['text'],(int)$exam['question_count'],json_decode($template['config_json'],true,512,JSON_THROW_ON_ERROR));
+   $_SESSION['optical_key_preview'][$examId]=['key'=>$preview,'template'=>$templateId,'token'=>bin2hex(random_bytes(20)),'time'=>time(),'owner'=>(int)$_SESSION['account_id']];
+   header('Location: ./upload.php?exam='.$examId.'&step=key#optical-key-preview');exit;
+  }
+  if(($_POST['action']??'')==='key_confirm'){
+   $pending=$_SESSION['optical_key_preview'][$examId]??null;
+   if(!$pending||$pending['owner']!==(int)$_SESSION['account_id']||time()-$pending['time']>3600||!hash_equals($pending['token'],(string)($_POST['token']??'')))throw new DomainException('Anahtar önizlemesi geçersiz veya süresi doldu. Dosyayı tekrar kontrol et.');
+   activeOpticalTemplate($db,(int)$exam['offering_id'],(int)$pending['template']);
+   $_POST['answer_key']=implode(';',$pending['key']);$_POST['action']='key';$_POST['next']='files';unset($_SESSION['optical_key_preview'][$examId]);$step='key';
+  }
   if(($_POST['action']??'')==='key'){
    if(isset($_POST['key_payload']) && is_string($_POST['key_payload']) && $_POST['key_payload']!==''){$_POST['answers']=json_decode($_POST['key_payload'],true);if(!is_array($_POST['answers']))throw new DomainException('Cevap anahtarı verisi geçersiz.');}
    if(isset($_POST['answers']) && is_array($_POST['answers'])) {
@@ -51,7 +65,12 @@ try{
   }else{$rosterFile=testUpload('roster');$roster=testRoster($rosterFile['text']);}
   $template=null;$templateId=(int)($_POST['optical_template']??0);
   if($templateId){$template=activeOpticalTemplate($db,(int)$exam['offering_id'],$templateId);}
-  $rows=$template?opticalAnswers($answerFile['text'],(int)$exam['question_count'],json_decode($template['config_json'],true,512,JSON_THROW_ON_ERROR)):testAnswers($answerFile['text'],(int)$exam['question_count']);
+  $config=$template?json_decode($template['config_json'],true,512,JSON_THROW_ON_ERROR):null;
+  if($config&&($config['key_marker']??'')!==''){
+   $fileKey=opticalKeyRows($answerFile['text'],(int)$exam['question_count'],$config);
+   if($fileKey!==$key)throw new DomainException('Optik dosyadaki anahtar onaylı cevap anahtarıyla çelişiyor. Anahtarı önizleyip yeniden onayla.');
+  }
+  $rows=$template?opticalAnswers($answerFile['text'],(int)$exam['question_count'],$config):testAnswers($answerFile['text'],(int)$exam['question_count']);
   $analysisId=createTestAnalysis($db,$exam,$key,$roster,$rows,$answerFile['name'],$rosterFile['name'],$doublePolicy,$templateId,(int)$_SESSION['account_id']);
   header('Location: ./analysis.php?id='.$analysisId);exit;
  }
@@ -70,7 +89,7 @@ $saved=!empty($_SESSION['exam_saved']);unset($_SESSION['exam_saved']);
 <?php if($step==='key'): ?>
 <h2>Cevap anahtarını oluştur</h2><div class="alert"><strong>Birden fazla kitapçık mı kullanacaksın?</strong><p>Burada A kitapçığının anahtarını tamamla. Alttaki “A anahtarını kaydet ve B/C/D kitapçığı ekle” düğmesiyle diğer kitapçıkların cevaplarını ve soru sıralarını tanımlayabilirsin.</p></div><p>Her sorunun doğru şıklarını seç. Aynı soruda birden fazla şık kabul edilebilir. Tüm soruları tamamlayınca dosya yüklemeye geçebilirsin.</p>
 <?php $values = isset($_POST['answers']) && is_array($_POST['answers']) ? $_POST['answers'] : ($key ?? []); ?>
-<form method="post" id="key-form" class="key-form"><input type="hidden" name="key_payload" id="key-payload" value=""><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="action" value="key">
+<details class="optical-key-import" id="optical-key-preview" <?=!empty($_SESSION['optical_key_preview'][$examId])?'open':''?>><summary>Optik dosyadaki anahtar satırını kullan</summary><p>Şablonda tanımlı anahtar satırını dosyadan oku. Puanlama öncesinde cevapları burada onaylaman gerekir.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="action" value="key_preview"><label>Optik şablon<select name="optical_template" required><option value="">Şablon seç</option><?php foreach(activeOpticalTemplates($db,(int)$exam['offering_id']) as $tpl):$cfg=json_decode($tpl['config_json'],true);if(($cfg['key_marker']??'')==='')continue;?><option value="<?=$tpl['id']?>"><?=h($tpl['name'])?> · <?=$cfg['key_marker']?></option><?php endforeach;?></select></label><label>Öğrenci cevapları TXT<input type="file" name="key_file" accept=".txt,text/plain" required></label><button type="submit">Anahtarı önizle</button></form><?php $pendingKey=$_SESSION['optical_key_preview'][$examId]??null;if($pendingKey&&$pendingKey['owner']===(int)$_SESSION['account_id']&&time()-$pendingKey['time']<=3600):?><div class="alert"><strong>Dosyadan okunan anahtar:</strong><p><?=h(implode(' · ',$pendingKey['key']))?></p><form method="post"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="action" value="key_confirm"><input type="hidden" name="token" value="<?=h($pendingKey['token'])?>"><button type="submit">Bu anahtarı onayla ve kaydet</button></form></div><?php endif;?></details><form method="post" id="key-form" class="key-form"><input type="hidden" name="key_payload" id="key-payload" value=""><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="action" value="key">
 <div class="key-progress"><strong id="key-count" aria-live="polite">Cevaplar yükleniyor</strong><span>Toplam <?=(int)$exam['question_count']?> soru · Her soruya en az bir doğru şık</span><progress id="key-progress" max="<?=(int)$exam['question_count']?>" value="0"></progress></div>
 <div class="answer-grid">
 <?php for($i=0;$i<(int)$exam['question_count'];$i++): ?><fieldset class="question-card"><legend>Soru <?=$i+1?></legend><div class="answer-options"><?php foreach(['A','B','C','D','E'] as $choice): ?><label><input type="checkbox" name="answers[<?=$i?>][]" value="<?=$choice?>" <?=in_array($choice,is_array($values[$i]??null)?$values[$i]:explode('|',$values[$i]??''),true)?'checked':''?>><span><?=$choice?></span></label><?php endforeach; ?></div></fieldset><?php endfor; ?>

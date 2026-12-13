@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, KeepTogether
 
 pdfmetrics.registerFont(TTFont("ArialTR", r"C:\Windows\Fonts\arial.ttf"))
 pdfmetrics.registerFont(TTFont("ArialTR-Bold", r"C:\Windows\Fonts\arialbd.ttf"))
@@ -61,6 +61,18 @@ def main(source):
             continue
         if line.startswith("# "):
             story.append(Paragraph(marked(line[2:]), title))
+        elif re.match(r"^!\[[^]]+\]\([^)]+\)$", line):
+            caption, relative = re.match(r"^!\[([^]]+)\]\(([^)]+)\)$", line).groups()
+            picture = (source.parent / relative).resolve()
+            if not picture.is_file():
+                raise FileNotFoundError(picture)
+            iw, ih = ImageReader(str(picture)).getSize()
+            width = min(A4[0] - 96, 500)
+            height = width * ih / iw
+            if height > 320:
+                width *= 320 / height
+                height = 320
+            story.append(KeepTogether([Image(str(picture), width=width, height=height), Paragraph(escape(caption), cell), Spacer(1, 10)]))
         elif line.startswith("## "):
             story.append(Paragraph(marked(line[3:]), heading))
         elif line.startswith("| "):
