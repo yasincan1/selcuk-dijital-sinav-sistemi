@@ -174,6 +174,8 @@ Gemini kullanacaksan `GEMINI_API_KEY` ortam değişkenini yalnız sunucuda tanı
 
 ## Belgeler
 
+[Son kontrol ve teslim özeti](docs/teslim-ozeti.md)
+
 ### Dekanlık kullanım kılavuzu
 
 [PDF](docs/dekanlik-kullanim-kilavuzu.pdf) · [Word](docs/dekanlik-kullanim-kilavuzu.docx) · [Markdown](docs/dekanlik-kullanim-kilavuzu.md)
